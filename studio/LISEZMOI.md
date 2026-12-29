@@ -6,7 +6,7 @@ Chaque vidéo est un script `films/<nom>/film.js`. Décors, personnages, musique
 1. Écrire les dix `films/<nom>/film.js` (modèle : `films/kilometre/film.js`).
 2. `node studio/studio.mjs textes tous` : contrôle la clarté et affiche le texte à dire de chaque film.
    Un film marqué `etat: "script"` n'est pas encore mis en scène : `node studio/studio.mjs scripts` rassemble ces films dans `films/SCRIPTS.md` pour validation. Retirer `etat` une fois le film mis en scène.
-3. Générer les dix voix ensemble dans ElevenLabs (`eleven_v4`, voix `WUAdt1wuIPYQ1XruI5dW`, français, une prise chacune), puis `node studio/studio.mjs voix nom1=url1 nom2=url2 …`
+3. Générer les voix dans ElevenLabs (`eleven_v4`, voix `WUAdt1wuIPYQ1XruI5dW`, français, une prise chacune). L'offre gratuite n'en traite qu'une à la fois : attendre la fin d'une voix avant de lancer la suivante, et produire la vidéo reçue pendant ce temps. Puis `node studio/studio.mjs voix nom1=url1 nom2=url2 …`
 4. `node studio/studio.mjs photos <nom>` : planche d'images en quelques secondes, à regarder avant de produire.
 5. `node studio/studio.mjs produire tous` : cale la voix, mixe, dessine et vérifie, en parallèle.
 
@@ -42,6 +42,8 @@ Elles viennent de la courbe de rétention du vestiaire : 76 % à 1 s, environ 30
 | `camera` | `de`, `a` (zoom), `x`, `y` (centre), `choc` (repère d'une secousse) |
 | `min` | durée minimale du plan, en secondes |
 | `dessin`, `dessus` | fonction de dessin libre, derrière ou devant les personnages |
+
+Accessoires prêts à l'emploi dans `dessin(o, t)` : `studio/accessoires.js` (panneau, casier, dé, album, paquet, urne, pièce, calculatrice, couronne, flèche, bulle…). `o.ap` fait surgir un objet à un repère, `o.va` anime une valeur, `o.rappel` réaffiche la question sous l'appel final. Garder les panneaux au-dessus de y = 930, sinon les têtes les cachent.
 
 `appel` : repère où s'affiche « Trouve la solution… ximaths.fr » (par défaut `@appel`).
 
