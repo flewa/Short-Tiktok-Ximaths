@@ -5,6 +5,7 @@ Chaque vidéo est un script `films/<nom>/film.js`. Décors, personnages, musique
 ## Produire dix vidéos d'un coup
 1. Écrire les dix `films/<nom>/film.js` (modèle : `films/kilometre/film.js`).
 2. `node studio/studio.mjs textes tous` : contrôle la clarté et affiche le texte à dire de chaque film.
+   Un film marqué `etat: "script"` n'est pas encore mis en scène : `node studio/studio.mjs scripts` rassemble ces films dans `films/SCRIPTS.md` pour validation. Retirer `etat` une fois le film mis en scène.
 3. Générer les dix voix ensemble dans ElevenLabs (`eleven_v4`, voix `WUAdt1wuIPYQ1XruI5dW`, français, une prise chacune), puis `node studio/studio.mjs voix nom1=url1 nom2=url2 …`
 4. `node studio/studio.mjs photos <nom>` : planche d'images en quelques secondes, à regarder avant de produire.
 5. `node studio/studio.mjs produire tous` : cale la voix, mixe, dessine et vérifie, en parallèle.
