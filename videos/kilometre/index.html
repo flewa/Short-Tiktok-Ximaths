@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr" data-resolution="portrait"
+  data-composition-variables='[
+  {"id":"cta1","type":"string","label":"Appel 1","default":"Trouve la solution"},
+  {"id":"cta2","type":"string","label":"Appel 2","default":"et explore plus de défis sur"},
+  {"id":"site","type":"string","label":"Site","default":"ximaths.fr"},
+  {"id":"exo","type":"string","label":"Exercice","default":"Exercice 219"}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Le kilomètre fantôme</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Montserrat"; font-weight: 800; src: url("assets/fonts/montserrat-latin-800-normal.woff2") format("woff2"); }
+      :root { --ink: #15120f; --hot: #ffc93d; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0a12; }
+      #root { position: relative; width: 1080px; height: 1920px; font-family: "Montserrat", sans-serif; font-weight: 800; color: #fff; }
+      #world { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 1; }
+      #sets { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: hidden; opacity: 0; }
+      .cap, .t { position: absolute; left: 120px; width: 840px; text-align: center; z-index: 3; letter-spacing: -0.01em; word-spacing: 0.1em; -webkit-text-stroke: 17px var(--ink); paint-order: stroke fill; text-shadow: 0 7px 0 rgba(21, 18, 15, 0.55); }
+      /* un ou deux mots à la fois, toujours au même endroit */
+      .cap { top: 1290px; height: 180px; font-size: 80px; line-height: 1.08; }
+      .l { display: block; white-space: nowrap; }
+      .c { color: var(--hot); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="53" data-width="1080" data-height="1920">
+      <canvas id="world" width="1080" height="1920"></canvas>
+      <div id="sets" aria-hidden="true">
+        <img id="bg-arrivee" src="assets/decors/arrivee.jpg" alt="" /><img id="bg-parcours" src="assets/decors/parcours.jpg" alt="" /><img id="bg-carte" src="assets/decors/carte.jpg" alt="" /><img id="bg-stade" src="assets/decors/stade.jpg" alt="" /><img id="bg-classe" src="assets/decors/classe.jpg" alt="" /><img id="bg-soir" src="assets/decors/arrivee_soir.jpg" alt="" />
+      </div>
+
+      <!-- audio -->
+
+      <!-- sous-titres -->
+      <!-- /sous-titres -->
+
+      <div id="t-cta" class="t clip" data-start="49.6" data-duration="3.4" data-track-index="3" style="top:300px">
+        <span class="l" id="cta-1" style="font-size:76px" data-var-text="cta1">Trouve la solution</span>
+        <span class="l" id="cta-2" style="font-size:46px;margin-top:14px" data-var-text="cta2">et explore plus de défis sur</span>
+        <span class="l c" id="cta-3" style="font-size:134px;line-height:1.25" data-var-text="site">ximaths.fr</span>
+        <span class="l" id="cta-4" style="font-size:52px;margin-top:8px" data-var-text="exo">Exercice 219</span>
+      </div>
+    </div>
+
+    <script src="assets/film.js"></script>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const D = 53, clock = { t: 0 };
+      // Les instants de la voix (CUES, dans film.js) déclenchent tout le dessin.
+      // Le dessin suit le temps de la timeline, image par image.
+      tl.to(clock, { t: D, duration: D, ease: "none", onUpdate: () => drawFilm(clock.t) }, 0);
+      // Sous-titres : chaque groupe de mots saute à l'écran.
+      document.querySelectorAll(".cap").forEach((el) => {
+        const at = +el.dataset.start, hot = el.querySelector(".c");
+        if (at > 0) tl.fromTo(el.querySelectorAll(".l"), { scale: hot ? 1.35 : 0.8 }, { scale: 1, duration: 0.14, ease: hot ? "power3.in" : "back.out(2.5)" }, at);
+      });
+      const pop = (els, at, from = 0.4) => tl.fromTo(els, { opacity: 0, scale: from }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.2)" }, at);
+      const A = CUES.toi; pop("#cta-1", A + 0.05); pop("#cta-2", A + 0.3); pop("#cta-3", A + 0.55, 0.2); pop("#cta-4", A + 1);
+      const redraw = () => drawFilm(clock.t);
+      redraw(); document.fonts.load('800 54px Montserrat').then(redraw); window.addEventListener("load", redraw);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

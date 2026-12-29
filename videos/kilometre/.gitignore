@@ -1,0 +1,5 @@
+*.mp4
+.hyperframes/
+
+__pycache__/
+snapshots/
