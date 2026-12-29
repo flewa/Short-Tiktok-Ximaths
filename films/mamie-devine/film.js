@@ -1,7 +1,7 @@
 // Exercice 145. x ≡ 2 [5], x ≡ 3 [7], x ≡ 4 [9] : un seul nombre entre 0 et 314, 157 (réponse à ne pas dévoiler).
 export default {
   etat: "script", exercice: 145, musique: "espion",
-  titre: "Elle devine combien ils sont 🤯", description: "Par 5, il en reste 2. Par 7, il en reste 3. Par 9, il en reste 4. Ils sont moins de 315 : combien exactement ? Ta réponse en commentaire, puis vérifie sur ximaths.fr, exercice 145 👇", mots_cles: "#maths #enigme #devinette #apprendresurtiktok",
+  titre: "Elle devine combien ils sont 🤯", description: "Par 5, il en reste 2. Par 7, il en reste 3. Par 9, il en reste 4. Ils sont moins de 315 : combien exactement ? Ta réponse en commentaire, puis fais valider ta solution sur ximaths.fr, exercice 145 👇", mots_cles: "#maths #enigme #devinette #apprendresurtiktok",
   calcul: "x ≡ 2 [5], x ≡ 3 [7], x ≡ 4 [9] : un seul nombre entre 0 et 314, 157 (réponse à ne pas dévoiler).",
   plans: [
     { ton: "excited", decor: "stade", dit: "Mamie devine|combien ils sont…|*SANS LES COMPTER !",

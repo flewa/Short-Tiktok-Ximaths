@@ -1,7 +1,7 @@
 // Exercice 109. Dernière image : probabilité 1/6 par paquet, donc 6 paquets en moyenne. Total : 6/6 + 6/5 + 6/4 + 6/3 + 6/2 + 6/1 = 14,7 (réponse à ne pas dévoiler).
 export default {
   etat: "script", exercice: 109, musique: "canard",
-  titre: "Elle a mangé TOUT le rayon 🥣", description: "6 images à collectionner, 1 au hasard par paquet. Il faut combien de paquets en moyenne pour toutes les avoir ? Donne ton chiffre en commentaire, puis vérifie sur ximaths.fr, exercice 109 👇", mots_cles: "#maths #probabilités #collection #apprendresurtiktok",
+  titre: "Elle a mangé TOUT le rayon 🥣", description: "6 images à collectionner, 1 au hasard par paquet. Il faut combien de paquets en moyenne pour toutes les avoir ? Donne ton chiffre en commentaire, puis fais valider ta solution sur ximaths.fr, exercice 109 👇", mots_cles: "#maths #probabilités #collection #apprendresurtiktok",
   calcul: "Dernière image : probabilité 1/6 par paquet, donc 6 paquets en moyenne. Total : 6/6 + 6/5 + 6/4 + 6/3 + 6/2 + 6/1 = 14,7 (réponse à ne pas dévoiler).",
   plans: [
     { ton: "excited", decor: "cuisine", dit: "Mamie dévore|tout le rayon céréales…|*pour UNE image !",

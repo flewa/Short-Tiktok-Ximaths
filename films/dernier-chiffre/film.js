@@ -1,7 +1,7 @@
 // Exercice 77. 7^2026 a 1713 chiffres. Derniers chiffres : 7, 9, 3, 1, puis la boucle recommence. 2026 = 4 × 506 + 2, donc 9 (réponse à ne pas dévoiler).
 export default {
   etat: "script", exercice: 77, musique: "singes",
-  titre: "Mamie bat la calculatrice 🧮", description: "2026 fois le chiffre 7, multipliés entre eux. Quel est le DERNIER chiffre du résultat ? Écris-le en commentaire, puis vérifie sur ximaths.fr, exercice 77 👇", mots_cles: "#maths #2026 #calculmental #apprendresurtiktok",
+  titre: "Mamie bat la calculatrice 🧮", description: "2026 fois le chiffre 7, multipliés entre eux. Quel est le DERNIER chiffre du résultat ? Écris-le en commentaire, puis fais valider ta solution sur ximaths.fr, exercice 77 👇", mots_cles: "#maths #2026 #calculmental #apprendresurtiktok",
   calcul: "7^2026 a 1713 chiffres. Derniers chiffres : 7, 9, 3, 1, puis la boucle recommence. 2026 = 4 × 506 + 2, donc 9 (réponse à ne pas dévoiler).",
   plans: [
     { ton: "excited", decor: "classe", dit: "Mamie bat|une calculatrice…|*SANS CALCULER !",

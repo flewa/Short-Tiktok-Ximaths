@@ -1,7 +1,7 @@
 // Exercice 28. Le casier k est touché une fois par diviseur de k. 6 : 1, 2, 3, 6 (4 fois, fermé). 9 : 1, 3, 9 (3 fois, ouvert). 144 : 15 diviseurs, donc ouvert (réponse à ne pas dévoiler).
 export default {
   etat: "script", exercice: 28, musique: "folie",
-  titre: "144 casiers, 144 élèves 🚪", description: "Le premier élève ouvre tout, le deuxième change un casier sur deux, le troisième un sur trois… À la fin, le casier 144 est ouvert ou fermé ? Réponds en commentaire, puis vérifie sur ximaths.fr, exercice 28 👇", mots_cles: "#maths #enigme #logique #apprendresurtiktok",
+  titre: "144 casiers, 144 élèves 🚪", description: "Le premier élève ouvre tout, le deuxième change un casier sur deux, le troisième un sur trois… À la fin, le casier 144 est ouvert ou fermé ? Réponds en commentaire, puis fais valider ta solution sur ximaths.fr, exercice 28 👇", mots_cles: "#maths #enigme #logique #apprendresurtiktok",
   calcul: "Le casier k est touché une fois par diviseur de k. 6 : 1, 2, 3, 6 (4 fois, fermé). 9 : 1, 3, 9 (3 fois, ouvert). 144 : 15 diviseurs, donc ouvert (réponse à ne pas dévoiler).",
   plans: [
     { ton: "excited", decor: "classe", dit: "144 élèves claquent|144 casiers…|*c'est le CHAOS !",

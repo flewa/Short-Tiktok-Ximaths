@@ -15,7 +15,7 @@ Exercice 28 · environ 22 s · musique : Run Amok
 
 **Chiffres :** Le casier k est touché une fois par diviseur de k. 6 : 1, 2, 3, 6 (4 fois, fermé). 9 : 1, 3, 9 (3 fois, ouvert). 144 : 15 diviseurs, donc ouvert (réponse à ne pas dévoiler).
 
-**Description :** Le premier élève ouvre tout, le deuxième change un casier sur deux, le troisième un sur trois… À la fin, le casier 144 est ouvert ou fermé ? Réponds en commentaire, puis vérifie sur ximaths.fr, exercice 28 👇 #maths #enigme #logique #apprendresurtiktok
+**Description :** Le premier élève ouvre tout, le deuxième change un casier sur deux, le troisième un sur trois… À la fin, le casier 144 est ouvert ou fermé ? Réponds en commentaire, puis fais valider ta solution sur ximaths.fr, exercice 28 👇 #maths #enigme #logique #apprendresurtiktok
 
 ## 2. 3 euros contre le casino 🎰
 
@@ -50,7 +50,7 @@ Exercice 109 · environ 26 s · musique : Fluffing a Duck
 
 **Chiffres :** Dernière image : probabilité 1/6 par paquet, donc 6 paquets en moyenne. Total : 6/6 + 6/5 + 6/4 + 6/3 + 6/2 + 6/1 = 14,7 (réponse à ne pas dévoiler).
 
-**Description :** 6 images à collectionner, 1 au hasard par paquet. Il faut combien de paquets en moyenne pour toutes les avoir ? Donne ton chiffre en commentaire, puis vérifie sur ximaths.fr, exercice 109 👇 #maths #probabilités #collection #apprendresurtiktok
+**Description :** 6 images à collectionner, 1 au hasard par paquet. Il faut combien de paquets en moyenne pour toutes les avoir ? Donne ton chiffre en commentaire, puis fais valider ta solution sur ximaths.fr, exercice 109 👇 #maths #probabilités #collection #apprendresurtiktok
 
 ## 4. 20 lancers et toujours pas de 6 🎲
 
@@ -85,7 +85,7 @@ Exercice 77 · environ 23 s · musique : Monkeys Spinning Monkeys
 
 **Chiffres :** 7^2026 a 1713 chiffres. Derniers chiffres : 7, 9, 3, 1, puis la boucle recommence. 2026 = 4 × 506 + 2, donc 9 (réponse à ne pas dévoiler).
 
-**Description :** 2026 fois le chiffre 7, multipliés entre eux. Quel est le DERNIER chiffre du résultat ? Écris-le en commentaire, puis vérifie sur ximaths.fr, exercice 77 👇 #maths #2026 #calculmental #apprendresurtiktok
+**Description :** 2026 fois le chiffre 7, multipliés entre eux. Quel est le DERNIER chiffre du résultat ? Écris-le en commentaire, puis fais valider ta solution sur ximaths.fr, exercice 77 👇 #maths #2026 #calculmental #apprendresurtiktok
 
 ## 6. Il gagne l'élection… et perd 🗳️
 
@@ -121,7 +121,7 @@ Exercice 145 · environ 22 s · musique : Sneaky Snitch
 
 **Chiffres :** x ≡ 2 [5], x ≡ 3 [7], x ≡ 4 [9] : un seul nombre entre 0 et 314, 157 (réponse à ne pas dévoiler).
 
-**Description :** Par 5, il en reste 2. Par 7, il en reste 3. Par 9, il en reste 4. Ils sont moins de 315 : combien exactement ? Ta réponse en commentaire, puis vérifie sur ximaths.fr, exercice 145 👇 #maths #enigme #devinette #apprendresurtiktok
+**Description :** Par 5, il en reste 2. Par 7, il en reste 3. Par 9, il en reste 4. Ils sont moins de 315 : combien exactement ? Ta réponse en commentaire, puis fais valider ta solution sur ximaths.fr, exercice 145 👇 #maths #enigme #devinette #apprendresurtiktok
 
 ## 8. Elle dit NON 37 fois exprès 💔
 
