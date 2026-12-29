@@ -1,11 +1,13 @@
 GOAL:    le spectateur prend parti pour Léo, parie avec lui, se trompe, et veut savoir pourquoi e apparaît
 OUTPUT:  HyperFrames, 1080x1920, 30 fps, muet à la demande
 TIME:    48,2 s = 1446 images
-LOOK:    fond #111110 (thème sombre de ximaths.fr), lumière allumée #1f1d1a, encre #fff8ec, gris de manteaux,
-         corail #ff8062 réservé à : le manteau de Léo, le mot à lire, la réponse, l'adresse.
-         Shantell Sans 800, 60-150 px ; e en STIX Two italique (le e des maths)
-OBJECTS: 10 invités de tailles différentes, 10 manteaux reconnaissables (motif, longueur), portant, balance, foule 100x100
-MOTION:  trait redessiné 8 fois/s ; prises (anticipation, écrasement, rebond) sur les réactions ; textes immobiles une fois posés
+LOOK:    références fournies : stickman 2D habillé posé dans un décor 3D éclairé
+         personnage : tête blanche ombrée, contour noir épais, corps en poire habillé, bras et jambes fins, mitaines, bottines, ombre au sol
+         décor : sept lieux modélisés dans Blender (decors/decors.py), lumière chaude, couleurs saturées
+         orange réservé au manteau de Léo et à la réponse ; jaune #ffc93d pour le mot qui compte
+         Montserrat 800 blanc, contour noir, un à trois mots, toujours à 1290 px
+OBJECTS: 10 invités reconnaissables (coiffure, moustache, lunettes), 10 manteaux, foule 100x100 posée avec la perspective exacte du décor
+MOTION:  caméra qui avance dans chaque plan, secousse sur les verdicts, prises sur les réactions, sous-titres qui claquent
 SHOTS:   voir SCRIPT.md
-BANNED:  lueurs, dégradés, particules, HUD, cartes, textes qui dérivent, bras qui bougent à l'unisson
-QA:      0 / 5,2 / 10,6 / 12,8 / 17,5 / 21,9 / 24,9 / 25,8 / 28,3 / 36 / 39,8 / 46 s
+BANNED:  copier un personnage des références, texte long, fond vide
+QA:      0 / 2,7 / 5,6 / 10,2 / 12,8 / 14,9 / 17,5 / 24,6 / 25,7 / 33,5 / 36 / 39,6 / 41,5 / 45,5 s

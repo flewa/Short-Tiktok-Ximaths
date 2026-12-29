@@ -1,0 +1,54 @@
+0.00 1.55 Si personne~n’a son manteau,
+1.55 0.55 Léo lave
+2.10 1.10 *TOUT !
+3.20 0.75 10 invités,
+3.95 0.75 10 manteaux…
+4.70 0.55 *panne
+5.25 0.75 *de courant !
+6.00 0.80 Chacun attrape
+6.80 0.60 un manteau
+7.40 1.10 *au hasard.
+8.50 0.55 Quelqu’un
+9.05 0.80 *a le sien ?
+9.85 0.45 Raté.
+10.30 0.45 Raté.
+10.75 0.50 Encore raté.
+11.25 1.25 Plus qu’un…
+12.50 1.10 *PERDU !
+13.60 0.80 Revanche :
+14.40 1.90 *10 000 invités !
+16.30 0.90 Sur 10 000,
+17.20 0.80 quelqu’un aura
+18.00 0.80 *FORCÉMENT
+18.80 0.80 le sien !
+19.60 0.60 Tu paries
+20.20 0.70 *avec lui ?
+20.90 0.50 3…
+21.40 0.50 2…
+21.90 0.50 1…
+22.40 0.90 Risque de perdre
+23.30 0.80 à 10 invités :
+24.10 1.40 et à 10 000 ?
+25.50 0.75 *36,8 %
+26.25 1.45 *aussi !
+27.70 0.60 Pourquoi
+28.30 1.30 *le même risque ?!
+29.60 0.70 Chacun a
+30.30 0.70 1 chance
+31.00 1.00 *sur 10 000.
+32.00 0.80 Mais ils sont
+32.80 1.50 *10 000 à essayer.
+34.30 0.80 En moyenne,
+35.10 0.70 *1 seul
+35.80 0.80 retrouve le sien.
+36.60 0.50 À 10
+37.10 0.80 comme à 10 000.
+37.90 1.40 Et ce 36,8 % ?
+39.30 1.10 *Il cache un e !
+40.40 0.80 L’exponentielle
+41.20 0.60 se cachait
+41.80 1.00 *dans le vestiaire !
+42.80 1.30 Mais pourquoi e ?
+44.10 1.10 *La réponse ?
+45.20 1.10 À toi
+46.30 1.20 *de la trouver !
