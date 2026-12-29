@@ -1,0 +1,1 @@
+{ "name": "studio-ximaths", "private": true, "type": "module", "scripts": { "produire": "node studio.mjs produire" }, "dependencies": { "@napi-rs/canvas": "1.2.1" } }

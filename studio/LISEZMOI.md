@@ -1,0 +1,48 @@
+# Studio Ximaths : une vidéo = un fichier
+
+Chaque vidéo est un script `films/<nom>/film.js`. Décors, personnages, musiques, sous-titres et montage sont communs : rien à refaire d'une vidéo à l'autre.
+
+## Produire dix vidéos d'un coup
+1. Écrire les dix `films/<nom>/film.js` (modèle : `films/kilometre/film.js`).
+2. `node studio/studio.mjs textes tous` : contrôle la clarté et affiche le texte à dire de chaque film.
+3. Générer les dix voix ensemble dans ElevenLabs (`eleven_v4`, voix `WUAdt1wuIPYQ1XruI5dW`, français, une prise chacune), puis `node studio/studio.mjs voix nom1=url1 nom2=url2 …`
+4. `node studio/studio.mjs photos <nom>` : planche d'images en quelques secondes, à regarder avant de produire.
+5. `node studio/studio.mjs produire tous` : cale la voix, mixe, dessine et vérifie, en parallèle.
+
+Résultat dans `films/<nom>/sortie/` : `<nom>.mp4`, `planche.jpg` (à relire), `publication.txt` (titre, description, crédit musique à coller dans TikTok).
+Mesuré sur 4 cœurs, pour 35 s de vidéo : 22 s pour une, 5 min pour dix.
+
+Première fois sur une machine : `npm install` dans `studio/`, puis une transcription pour installer l'outil de calage : `npx hyperframes transcribe voix.mp3 --engine whisper --model base --language fr`.
+
+## Règles de clarté (la commande refuse un film qui les enfreint)
+Elles viennent de la courbe de rétention du vestiaire : 76 % à 1 s, environ 30 % à 5 s, puis presque plat jusqu'à 16 s.
+- **Accroche** : une phrase de 13 mots au plus, comprise seule. On montre une situation absurde déjà en cours. Jamais « Si… », « Imagine… », « Quand… ».
+- **Première image** : un personnage en action, pas une pose.
+- **Une seule idée** par vidéo. Une seule question ouverte, à la fin, que l'exercice du site résout.
+- **85 mots, 30 s.** Phrases de 16 mots au plus. 7 nombres différents au maximum, ronds de préférence.
+- **Montrer avant de dire** : chaque nombre dit est à l'écran, et la même couleur garde le même sens.
+- **Un changement à l'image** au moins toutes les 4 s.
+- **La fin renvoie au début** pour que la vidéo reboucle.
+- Pas de vocabulaire de cours. Les chiffres doivent être vérifiés par un calcul, noté en tête du film.
+
+## Écrire un film
+`dit` : `|` sépare les sous-titres, `*` colore, `~` va à la ligne, `@nom` marque un instant réutilisable partout (`des`, `jusqua`, `puis`, `camera.choc`).
+
+| Champ d'un plan | Valeurs |
+|---|---|
+| `decor` | arrivee, parcours (avec `defile`), carte, stade, classe, soir, cuisine, vestiaire, vestiaire_noir, place, plateau, musee, rue |
+| `ton` | indication de jeu pour la voix : excited, mischievously, curious, shouting… |
+| `qui[].p` | leo, mamie, papi, zoe, max, lila, nina, marcel, prof, rose, chien |
+| `humeur` | content, sourit, neutre, malin, inquiet, panique, surpris, dort, epuise |
+| `geste` | repos, montre, montre-g, designe, saute, hausse, ailes, reflechit, traine, pousse, court |
+| `tenue` / `dossard` | `"poulet"` / `1` |
+| `puis` | changements à un repère : `{ perdu: { humeur: "panique" } }` |
+| `montre[].type` | carte, texte, coche, croix, grille, barres, pile, confettis, pouf |
+| `camera` | `de`, `a` (zoom), `x`, `y` (centre), `choc` (repère d'une secousse) |
+| `min` | durée minimale du plan, en secondes |
+| `dessin`, `dessus` | fonction de dessin libre, derrière ou devant les personnages |
+
+`appel` : repère où s'affiche « Trouve la solution… ximaths.fr » (par défaut `@appel`).
+
+## Musique
+Morceaux de Kevin MacLeod, liste dans `musiques/musiques.json`. Licence CC BY 4.0 : **le crédit est obligatoire dans la description**, il est déjà dans `publication.txt`.

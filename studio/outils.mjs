@@ -1,0 +1,3 @@
+import { spawn } from "child_process";
+export const sh = (cmd, args, o = {}) => new Promise((ok, ko) => { const p = spawn(cmd, args, { stdio: ["ignore", "pipe", "pipe"], ...o }); let s = "", e = ""; p.stdout.on("data", (d) => (s += d)); p.stderr.on("data", (d) => (e = (e + d).slice(-9000))); p.on("error", ko); p.on("close", (c) => (c ? ko(new Error(`${cmd} : ${e.slice(-1200)}`)) : ok(o.err ? e : s.trim()))); });
+export async function parLot(taches, n) { const r = new Array(taches.length); let i = 0; await Promise.all(Array.from({ length: Math.min(n, taches.length) }, async () => { while (i < taches.length) { const k = i++; r[k] = await taches[k](); } })); return r; }

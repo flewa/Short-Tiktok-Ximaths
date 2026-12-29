@@ -1,0 +1,34 @@
+{
+ "singes": {
+  "titre": "Monkeys Spinning Monkeys",
+  "ambiance": "joyeux, sautillant"
+ },
+ "canard": {
+  "titre": "Fluffing a Duck",
+  "ambiance": "comique, tuba et clarinette"
+ },
+ "espion": {
+  "titre": "Sneaky Snitch",
+  "ambiance": "malicieux, enquête"
+ },
+ "folie": {
+  "titre": "Run Amok",
+  "ambiance": "course, poursuite"
+ },
+ "enquete": {
+  "titre": "Investigations",
+  "ambiance": "mystère léger"
+ },
+ "fouine": {
+  "titre": "Scheming Weasel",
+  "ambiance": "complot rapide"
+ },
+ "hyperfun": {
+  "titre": "Hyperfun",
+  "ambiance": "ukulélé, très rapide"
+ },
+ "complot": {
+  "titre": "Hidden Agenda",
+  "ambiance": "suspense drôle"
+ }
+}
