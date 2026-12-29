@@ -1,0 +1,24 @@
+{
+  "name": "short-tiktok-ximaths",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/flewa/Short-Tiktok-Ximaths.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/flewa/Short-Tiktok-Ximaths/issues"
+  },
+  "homepage": "https://github.com/flewa/Short-Tiktok-Ximaths#readme",
+  "private": true,
+  "devDependencies": {
+    "hyperframes": "^0.10.81"
+  }
+}
