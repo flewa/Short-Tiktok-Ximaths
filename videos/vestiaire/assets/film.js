@@ -183,8 +183,24 @@
   // ---------- plans ----------
   const hats = [1, 0, 0, 1, 0, 0, 1, 0, 0, 1];
   const ORDER = [5, 6, 7, 8, 9, 0, 1, 3, 4, 2];
-  function guests(fn) { for (const i of ORDER) man({ x: POS[i][0], y: POS[i][1], s: SIZE[i], own: SIZE[i], seed: i + 1, tuft: i === 2, hat: hats[i], ...fn(i) }); }
+  let only = -1; // pour isoler un invité au premier plan
+  function guests(fn) { for (const i of ORDER) if (only < 0 || only === i) man({ x: POS[i][0], y: POS[i][1], s: SIZE[i], own: SIZE[i], seed: i + 1, tuft: i === 2, hat: hats[i], ...fn(i) }); }
 
+  function plates(x, y, n, k, wob) { // la pile de vaisselle : ce que Léo risque
+    for (let i = 0; i < n; i++) {
+      const h = i / 22, px = x + Math.sin(T * 2.6 + h * 1.3) * wob * h * h + (hash(i + 7) - 0.5) * 14 * k, py = y - i * 25 * k, w = (80 + hash(i + 31) * 22) * k;
+      c.beginPath(); c.moveTo(px - w, py - 20 * k); c.quadraticCurveTo(px - w * 0.55, py, px - w * 0.4, py); c.lineTo(px + w * 0.4, py); c.quadraticCurveTo(px + w * 0.55, py, px + w, py - 20 * k); c.closePath();
+      c.fillStyle = GREYS[(i * 5) % 4]; c.fill(); stroke(INK, 5 * Math.sqrt(k));
+    }
+  }
+  function s0(t) { // Léo, le pari, la vaisselle
+    c.fillStyle = LIT; c.fillRect(0, 0, W, H); party(1); rack(true);
+    plates(800, 1660, 22, 1, 34);
+    const g = t - 1.7, sq = g > 0 ? 1 - 0.13 * Math.exp(-5 * g) * Math.cos(g * 16) : 1, b = Math.sin(t * 9) * 0.05;
+    man({ x: 380, y: 1660, s: 1.7, seed: 3, tuft: 1, ground: LIT, sq, eyes: "wide", mouth: t < 1.7 ? "wavy" : "o", look: t < 0.8 ? [0.1, 0.1] : [1, -0.5 + Math.sin(t * 4) * 0.4], tilt: b, aL: [0.75, 0.5 + b * 3], aR: t < 1.5 ? [0.8, 0.6 - b * 3] : [1.5, 2.7 + b * 4] });
+    for (let i = 0; i < 2; i++) { const u = (t * 1.3 + i * 0.5) % 1; c.save(); c.globalAlpha = 1 - u; c.beginPath(); c.ellipse(300 - i * 22, 1190 + u * 90 + i * 30, 7, 12, 0.2, 0, 7); c.fillStyle = INK; c.fill(); c.restore(); }
+    txt("Léo", 205, 1080, 62, INK, 0); c.beginPath(); c.moveTo(225, 1122); c.quadraticCurveTo(232, 1165, 275, 1180); stroke(INK, 6); poly([[254, 1160], [277, 1181], [248, 1190]]); stroke(INK, 6);
+  }
   function s1(t) { // la fête, puis la panne
     const on = t < 1.5 || (t > 1.58 && t < 1.66);
     if (on) {
@@ -232,14 +248,17 @@
   }
   function wrongCoats(t) { // lumière : chacun découvre son manteau, avec un décalage
     guests((i) => {
-      const d = 5.95 + hash(i + 20) * 0.55, u = t - d, pop = u > 0 ? 1 + 0.13 * Math.exp(-6 * u) * Math.sin(u * 22) : 0.93;
+      const d = 8.6 + hash(i + 20) * 0.4, u = t - d, pop = u > 0 ? 1 + 0.13 * Math.exp(-6 * u) * Math.sin(u * 22) : 0.93;
       const b = Math.sin(t * 2.2 + i * 1.7) * 0.05, base = { ground: BG, coatOf: WEARS[i], sq: pop, hat: 0 };
       if (i === 2) { // Léo : regarde son mini-manteau, puis repère le sien
-        const pt = back(seg(t, 7.3, 7.65));
-        return { ...base, sq: pop * (t > 7.3 ? 1 + 0.09 * Math.exp(-6 * (t - 7.3)) * Math.sin((t - 7.3) * 20) : 1), eyes: "wide", mouth: t < 6.3 ? "flat" : "jaw", look: t < 7.25 ? [0, 1] : [1, -0.1], tilt: t < 7.25 ? 0 : 0.1,
+        const pt = back(seg(t, 12.6, 12.95));
+        return { ...base, sq: pop * (t > 12.6 ? 1 + 0.12 * Math.exp(-6 * (t - 12.6)) * Math.sin((t - 12.6) * 20) : 1), eyes: "wide", mouth: t < 9.2 ? "flat" : t < 12.55 ? "wavy" : "jaw", look: t < 9.6 ? [0, 1] : t < 11.2 ? [Math.sin(t * 5), -0.4] : [1, -0.1], tilt: t < 11.2 ? 0 : 0.1,
           aL: [1.0 - pt * 0.4, 0.7 + b], aR: [lerp(1.0, 1.5, pt), lerp(0.7, 1.62, pt) + b] };
       }
-      if (i === 4) { const sh = out(seg(t, 7.8, 8.1)) * (1 - 0.35 * seg(t, 8.5, 8.8)); return { ...base, eyes: t > 7.7 ? "wide" : "dot", mouth: t > 7.7 ? "wavy" : "smile", look: t > 7.7 ? [-1, 0.1] : [0, 1], aL: [0.45 + sh * 0.5, 0.4 + sh * 1.9], aR: [0.45 + sh * 0.5, 0.35 + sh * 1.8] }; }
+      if (i === 4) { // le géant : dernier espoir, puis verdict
+        const no = t > 12.5, sh = out(seg(t, 12.5, 12.75)) * (1 - 0.35 * seg(t, 13.2, 13.5));
+        return { ...base, sq: pop * (no ? 1 + 0.12 * Math.exp(-6 * (t - 12.5)) * Math.sin((t - 12.5) * 20) : 1), eyes: t > 11.2 ? "wide" : "dot", mouth: no ? "wavy" : t > 11.2 ? "flat" : "smile", look: no ? [-1, 0.1] : t > 11.9 ? [0, 1] : t > 11.2 ? [Math.sin(t * 9), 0] : [0, 1], aL: [0.7 + sh * 0.3, 0.4 + sh * 1.9], aR: [0.7 + sh * 0.3, 0.4 + sh * 1.8] };
+      }
       const m = ["wavy", "o", "flat", "jaw"][i % 4], down = u < 0.75 + hash(i) * 0.5;
       return { ...base, eyes: u < 0 ? "dot" : i % 3 ? "wide" : "dot", mouth: u < 0 ? "flat" : m, look: down ? [0, 1] : [(hash(i + Math.floor(t * 1.3)) - 0.5) * 2, 0], aL: [0.5 + hash(i) * 0.6, 0.3 + hash(i + 2) * 0.9 + b], aR: [0.4 + hash(i + 3) * 0.7, 0.3 + hash(i + 4) * 1.1 - b] };
     });
@@ -254,24 +273,48 @@
       c.beginPath(); c.arc(px, py - 45 * k, 9 * k, 0, 7); c.fillStyle = INK; c.fill();
     } });
   }
-  function s3(t) { // dézoom continu, de 10 à 10 000, puis la foule tombe dans la balance
-    const k = io(seg(t, 9.0, 11.3)), z = Math.exp(Math.log(Z1) * k), cam = (1 / z - 1) / (1 / Z1 - 1);
+  const CHECK = [5, 6, 7, 8, 9, 0, 1, 3, 2];
+  function crosses(t) {
+    const x = (cx, cy, k, w, col) => { if (k <= 0) return; for (const [cc, ww] of [[BG, w * 2.3], [col, w]]) { poly([[cx - 26 * k, cy - 26 * k], [cx + 26 * k, cy + 26 * k]]); stroke(cc, ww); poly([[cx + 26 * k, cy - 26 * k], [cx - 26 * k, cy + 26 * k]]); stroke(cc, ww); } };
+    CHECK.forEach((i, n) => x(POS[i][0], POS[i][1] - 318 * SIZE[i] - (i === 2 ? 26 : 8), back(seg(t, 9.35 + n * 0.2, 9.55 + n * 0.2)), 11, INK));
+  }
+  function lastCross(t) {
+    const k = 2 * back(seg(t, 12.5, 12.72)), cx = POS[4][0], cy = POS[4][1] - 318 * SIZE[4] - 34; if (k <= 0) return;
+    for (const [cc, ww] of [[BG, 40], [CORAL, 20]]) { poly([[cx - 26 * k, cy - 26 * k], [cx + 26 * k, cy + 26 * k]]); stroke(cc, ww); poly([[cx + 26 * k, cy - 26 * k], [cx - 26 * k, cy + 26 * k]]); stroke(cc, ww); }
+  }
+  function s3(t) { // verdict, puis dézoom continu de 10 à 10 000
+    const k = io(seg(t, 13.6, 15.9)), z = Math.exp(Math.log(Z1) * k), cam = (1 / z - 1) / (1 / Z1 - 1);
     const cx = lerp(540, GX, cam), cy = lerp(1453, GY, cam), sx = 540, sy = lerp(1453, 1262, k);
-    const ola = seg(t, 11.7, 12.1) * (1 - seg(t, 14.7, 15.1));
+    const ola = seg(t, 16.4, 16.8) * (1 - seg(t, 21.9, 22.3));
     if (k > 0) crowd(z, cx, cy, sx, sy, ola * 1.3);
-    if (z > 0.25) { c.save(); c.translate(sx, sy); c.scale(z, z); c.translate(-cx, -cy); if (t < 9.3) { c.globalAlpha = 1 - seg(t, 9, 9.3); rack(false); c.globalAlpha = 1; } wrongCoats(t); c.restore(); }
+    if (z > 0.25) {
+      c.save(); c.translate(sx, sy); c.scale(z, z); c.translate(-cx, -cy);
+      const pu = io(seg(t, 11.15, 11.65)) * (1 - out(seg(t, 12.85, 13.15))), q = 1 + 0.75 * pu; // la caméra se serre sur le géant
+      c.translate(lerp(0, 600, pu), lerp(0, 1240, pu)); c.scale(q, q); c.translate(-lerp(0, 940, pu), -lerp(0, 1330, pu));
+      if (t < 13.9) { c.globalAlpha = (1 - seg(t, 13.6, 13.9)) * (1 - cl(pu * 2)); rack(false); c.globalAlpha = 1; }
+      wrongCoats(t); if (t < 13.6) crosses(t);
+      if (pu > 0) { c.globalAlpha = 0.78 * pu; c.fillStyle = BG; c.fillRect(-900, -900, 3000, 3600); c.globalAlpha = 1; only = 4; wrongCoats(t); only = -1; }
+      if (t < 13.6) lastCross(t); c.restore();
+    }
+    if (t > 16.3) { // Léo sur sa colline, sûr de lui, à côté d'une pile qui sort de l'écran
+      const up = back(seg(t, 16.3, 16.75)), y = (1 - up) * 800, dn = Math.sin(t * 9);
+      c.beginPath(); c.ellipse(540, 2010 + y, 560, 640, 0, 0, 7); c.fillStyle = BG; c.fill(); stroke(INK, 9);
+      plates(850, 1790 + y, 45, 1, 10);
+      const doubt = t > 21.2;
+      man({ x: 430, y: 1800 + y, s: 1.6, own: 1.05, seed: 3, tuft: 1, coatOf: 3, hop: doubt ? 0 : Math.abs(dn) * 34, sq: doubt ? 1 : 1 + dn * 0.03, eyes: doubt ? "wide" : "happy", mouth: doubt ? "flat" : "grin", look: doubt ? [0.9, -0.5] : [0, 0], tilt: doubt ? 0.05 : dn * 0.09, aL: doubt ? [0.7, 0.4] : [2.2 + dn * 0.12, 2.75 + dn * 0.2], aR: doubt ? [0.7, 0.4] : [2.3 - dn * 0.1, 2.7 + dn * 0.25] });
+    }
   }
   function txt(s, x, y, size, col, halo) {
     c.font = `800 ${size}px "Shantell Sans"`; c.textAlign = "center"; c.textBaseline = "middle";
     if (halo) { c.strokeStyle = BG; c.lineWidth = halo; c.strokeText(s, x, y); } c.fillStyle = col; c.fillText(s, x, y);
   }
   function s4(t) { // la balance
-    const fall = seg(t, 15.2, 15.95), land = t - 15.95;
+    const land = t - 15.95;
     const drop = out(seg(t, 24.95, 25.35)), rise = out(seg(t, 15.35, 15.9));
     // inclinaison : la foule fait plonger la droite, puis tout s'équilibre
     let ang = 0;
     if (land > 0) ang = 0.3 * spring(land, 0.9, 3.2);
-    if (t > 19.0) ang = lerp(0.3, 0, io(seg(t, 19.0, 19.9))) - 0.13 * Math.exp(-1.9 * Math.max(0, t - 19.7)) * Math.sin(Math.max(0, t - 19.7) * 5.2);
+    if (t > 19.6) ang = lerp(0.3, 0, io(seg(t, 19.6, 20.5))) - 0.13 * Math.exp(-1.9 * Math.max(0, t - 20.3)) * Math.sin(Math.max(0, t - 20.3) * 5.2);
     const dy = (1 - rise) * 1100 + drop * 1200;
     const ends = [-1, 1].map((s) => [PIV[0] + s * HALF * Math.cos(ang), PIV[1] + s * HALF * Math.sin(ang) * 1.25]);
     c.save(); c.translate(0, dy);
@@ -284,39 +327,39 @@
       c.beginPath(); c.moveTo(e[0] - 124 + sw, py); c.quadraticCurveTo(e[0] + sw, py + 74, e[0] + 124 + sw, py); c.closePath(); c.fillStyle = "#57534a"; c.fill(); stroke(INK, 9);
     });
     if (rise > 0.5) { // Léo, seul dans son plateau, avec sa minuscule chance
-      const e = ends[0], fl = land > 0 && t < 19 ? Math.max(0, Math.sin(cl(land / 0.55) * PI)) * 95 : 0;
-      man({ x: e[0], y: e[1] + 296, s: 0.62, own: 1.05, seed: 3, tuft: 1, coatOf: 3, hop: fl, eyes: "wide", mouth: t < 19 ? "wavy" : t < 20 ? "o" : "smile", look: [t < 19 ? 1 : 0.2, t < 19 ? 0.7 : 0], aL: fl > 5 ? [2.2, 2.7] : [0.8, 1.1 + Math.sin(t * 5) * 0.12], aR: fl > 5 ? [2.4, 2.8] : [0.7, 1.3 - Math.sin(t * 5) * 0.12] });
+      const e = ends[0], fl = land > 0 && t < 19.6 ? Math.max(0, Math.sin(cl(land / 0.55) * PI)) * 95 : 0;
+      man({ x: e[0], y: e[1] + 296, s: 0.62, own: 1.05, seed: 3, tuft: 1, coatOf: 3, hop: fl, eyes: "wide", mouth: t < 19.6 ? "wavy" : t < 20.6 ? "o" : "smile", look: [t < 19.6 ? 1 : 0.2, t < 19.6 ? 0.7 : 0], aL: fl > 5 ? [2.2, 2.7] : [0.8, 1.1 + Math.sin(t * 5) * 0.12], aR: fl > 5 ? [2.4, 2.8] : [0.7, 1.3 - Math.sin(t * 5) * 0.12] });
     }
     c.restore();
-    // la foule entière rétrécit et tombe dans le plateau
-    const e = ends[1], k = io(cl(fall / 0.75)), z = Math.exp(lerp(Math.log(Z1), Math.log(0.0125), k));
-    const ty = e[1] + 298 + dy;
-    if (fall < 0.75) crowd(z, GX, GY, lerp(540, e[0], k), lerp(1262, 760, k), 0);
-    else { const f = seg(fall, 0.75, 1), sqh = land > 0 ? 1 - 0.3 * Math.exp(-7 * land) * Math.cos(land * 22) : 1.12;
-      c.save(); c.translate(e[0], lerp(780, ty, f * f)); c.scale(1 / Math.sqrt(sqh), sqh); heap(0, 0, 1.08); c.restore(); }
+    // les 10 000 tombent dans le plateau
+    const e = ends[1], ty = e[1] + 298 + dy, f = seg(t, 15.55, 15.95), sqh = land > 0 ? 1 - 0.3 * Math.exp(-7 * land) * Math.cos(land * 22) : 1.12;
+    if (f > 0) { c.save(); c.translate(e[0], lerp(-60, ty, f * f)); c.scale(1 / Math.sqrt(sqh), sqh); heap(0, 0, 1.08); c.restore(); }
     if (t > 16.1 && drop < 0.6) {
-      const p = back(seg(t, 16.1, 16.4)), p2 = back(seg(t, 16.35, 16.65)), p3 = back(seg(t, 21.9, 22.2)), eq = back(seg(t, 20.0, 20.3));
+      const p = back(seg(t, 16.1, 16.4)), p2 = back(seg(t, 16.35, 16.65)), p3 = back(seg(t, 21.9, 22.2)), eq = back(seg(t, 20.6, 20.9));
       const lab = (str, x, y, k, col) => { if (k <= 0) return; c.save(); c.translate(x, y); c.scale(k, k); txt(str, 0, 0, 46, col, 14); c.restore(); };
       lab("1/10 000", ends[0][0], ends[0][1] + 408 + dy, p, INK); lab("10 000", ends[1][0], ends[1][1] + 408 + dy, p2, INK);
       if (eq > 0) { c.beginPath(); c.arc(PIV[0], PIV[1] + 408 + dy, 34 * eq, 0, 7); c.fillStyle = BG; c.fill(); c.save(); c.translate(PIV[0], PIV[1] + 408 + dy); c.scale(eq, eq); txt("×", 0, 0, 74, INK, 0); c.restore(); } lab("= 1", 752, PIV[1] + 408 + dy, p3, CORAL);
     }
   }
-  function s5(t) { // Léo et le géant devant les compteurs
-    const k = back(seg(t, 25.5, 25.95)), stop = t - 28.3, ko = stop > 0, q = ko ? 1 + 0.16 * Math.exp(-5 * stop) * Math.sin(stop * 20) : 1, lk = Math.sin(t * 13);
-    const y = (1 - k) * 700;
-    const sw = t > 30.45, sp = sw ? 1 + 0.2 * Math.exp(-6 * (t - 30.45)) * Math.sin((t - 30.45) * 22) : 1, gr = seg(t, 30.1, 30.4) * (1 - seg(t, 30.5, 30.7));
+  function s5(t) {
+    const k = back(seg(t, 22.4, 22.85)), y = (1 - k) * 700, stop = t - 25.5, ko = stop > 0, win = t > 24.0 && !ko;
+    const q = ko ? 1 + 0.2 * Math.exp(-5 * stop) * Math.sin(stop * 20) : 1, d = Math.sin(t * 14);
+    const sw = t > 26.95, sp = sw ? 1 + 0.2 * Math.exp(-6 * (t - 26.95)) * Math.sin((t - 26.95) * 22) : 1, gr = seg(t, 26.6, 26.9);
     if (sw) man({ x: 330, y: 1700, s: 1.35, own: 1.05, seed: 3, tuft: 1, coatOf: 2, sq: sp, eyes: "happy", mouth: "grin", aL: [0.9, 0.6], aR: [0.9, 0.6] });
-    else man({ x: 330 + gr * 90, y: 1700 + y, s: 1.35, own: 1.05, seed: 3, tuft: 1, coatOf: 3, sq: q, eyes: "wide", mouth: ko ? "jaw" : "o", look: ko ? [0.25, -1] : [0.2, lk > 0 ? -1 : -0.2], aL: ko ? [2.0, 2.75] : [0.6, 0.5], aR: gr > 0 ? [lerp(2.1, 1.5, gr), lerp(2.7, 1.5, gr)] : ko ? [2.1, 2.7] : [0.6, 0.5] });
-    man({ x: 730, y: 1715 + y * 1.3, s: 1.62, own: 1.32, seed: 5, coatOf: sw ? 3 : 2, sq: sw ? sp : t > 28.5 ? 1 + 0.1 * Math.exp(-5 * (t - 28.5)) * Math.sin((t - 28.5) * 18) : 1, eyes: t > 28.5 ? "wide" : "dot", mouth: t > 28.5 ? "wavy" : "flat", look: sw ? [0, 1] : [-0.3, -1], tilt: -0.08, aL: t > 28.5 && !sw ? [0.7, 2.6] : [0.7, 0.4], aR: [0.7, 0.4] });
+    else man({ x: 330 + gr * 90, y: 1700 + y, s: 1.35, own: 1.05, seed: 3, tuft: 1, coatOf: 3, sq: q, hop: win ? Math.abs(d) * 46 : 0, tilt: win ? d * 0.1 : 0, eyes: win ? "happy" : "wide", mouth: ko ? "jaw" : win ? "grin" : "wavy", look: [0.25, -1],
+      aL: ko ? [0.9, 0.5] : win ? [2.2, 2.7 + d * 0.3] : [0.7, 0.5], aR: gr > 0 ? [lerp(0.9, 1.5, gr), lerp(0.5, 1.5, gr)] : ko ? [0.9, 0.5] : win ? [2.3, 2.7 - d * 0.3] : [0.7, 0.5] });
+    const go = t - 25.7;
+    man({ x: 730, y: 1715 + y * 1.3, s: 1.62, own: 1.32, seed: 5, coatOf: sw ? 3 : 2, sq: sw ? sp : go > 0 ? 1 + 0.1 * Math.exp(-5 * go) * Math.sin(go * 18) : 1, eyes: go > 0 ? "wide" : "dot", mouth: go > 0 ? "wavy" : "flat", look: sw ? [0, 1] : [-0.3, -1], tilt: -0.08, aL: go > 0 && !sw ? [0.7, 2.6] : [0.7, 0.4], aR: [0.7, 0.4] });
   }
   function s6(t) { // Léo a récupéré son manteau et l'ouvre
     const inn = back(seg(t, 31.2, 31.65)), ant = seg(t, 32.35, 32.6) * (1 - seg(t, 32.6, 32.7)), op = back(seg(t, 32.6, 32.95));
     const cta = seg(t, 36.0, 36.4), u = t - 32.6, sq = (1 - ant * 0.12) * (u > 0 ? 1 + 0.12 * Math.exp(-5 * u) * Math.sin(u * 20) : 1);
     const x = lerp(-250, 504, inn), close = 1 - out(seg(t, 35.75, 36.0)), o = cl(op) * close;
     const s = lerp(1.95, 1.6, io(cta)), pt = back(seg(t, 36.9, 37.25)), w = Math.sin(t * 6) * 0.07;
-    if (t > 36.2) for (const [i, gx, d] of [[4, 905, 36.5], [0, 145, 36.75]]) { // deux invités viennent voir
-      const g = back(seg(t, d, d + 0.45)), side = gx > 500 ? 1 : -1;
-      man({ x: gx + side * (1 - g) * 400, y: 1690, s: SIZE[i] * 1.22, own: SIZE[i], seed: i + 1, coatOf: WEARS[i] === 2 ? 3 : WEARS[i], eyes: "wide", mouth: i ? "o" : "smile", look: [-side * 0.5, -1], tilt: -side * 0.08, aL: [0.75, 0.5 + w], aR: [0.75, 0.6 - w] });
+    if (t > 36.2) {
+      const g = back(seg(t, 36.5, 36.95)), h = back(seg(t, 36.2, 36.65));
+      plates(175, 1720 + (1 - h) * 900, 22, 1, 34);
+      man({ x: 905 + (1 - g) * 400, y: 1690, s: SIZE[4] * 1.22, own: SIZE[4], seed: 5, coatOf: 3, eyes: "wide", mouth: "o", look: [-0.5, -1], tilt: -0.08, aL: [0.75, 0.5 + w], aR: [0.75, 0.6 - w] });
     }
     man({ x, y: 1720, s, own: 1.05, seed: 3, tuft: 1, coatOf: 2, open: o, sq, eyes: t < 32.3 ? "dot" : t < 33.6 ? "wide" : "happy", mouth: t < 32.5 ? "smile" : t < 33.6 ? "o" : "grin", look: t < 32.6 ? [Math.sin(t * 5) * 0.8, 0.3] : [0.15, -0.9],
       walk: inn < 0.98 ? t * 16 : 0,
@@ -327,13 +370,14 @@
     const d = Math.floor((t - 41.5) * 4);
     man({ x: 504, y: 1720, s: 1.6, seed: 3, dark: true, eyes: t < 41.68 ? "shut" : "wide", look: [(hash(d) - 0.5) * 2, 0] });
     man({ x: 905, y: 1690, s: 1.61, seed: 5, dark: true, eyes: t < 41.78 ? "shut" : "wide", look: [-1, 0] });
-    man({ x: 145, y: 1690, s: 0.976, seed: 1, dark: true, eyes: t < 41.86 ? "shut" : "wide", look: [1, 0] });
   }
 
   window.drawFilm = (t) => {
     T = t; c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.fillStyle = BG; c.fillRect(0, 0, W, H);
-    if (t < 3.3) s1(t); else if (t < 5.8) s2(t); else if (t < 15.2) { if (t < 9.0) { rack(false); } s3(t); }
-    else if (t < 25.35) s4(t); else if (t < 31.2) s5(t); else if (t < 41.5) s6(t); else s7(t);
+    if (t < 3.2) s0(t); else if (t < 6.0) s1(t - 3.1); else if (t < 8.5) s2(t - 2.7); else if (t < 22.4) s3(t);
+    else if (t < 27.7) s5(t); else if (t < 37.9) s4(t - 12.5); else if (t < 47.5) s6(t - 6.7); else s7(t - 6.0);
   };
+  // le compteur « 10 000 » descend vers 0 (la fausse piste) avant de claquer sur la vraie valeur
+  window.teaseCount = (t) => (Math.max(0.1, 60 * Math.pow(1 - seg(t, 23.4, 25.0), 3.2))).toFixed(1).replace(".", ",") + " %";
   window.fakeCount = (t, seed) => { const v = 5 + hash(Math.floor(t * 18) * 3.1 + seed) * 90; return v.toFixed(1).replace(".", ",") + " %"; };
 })();
