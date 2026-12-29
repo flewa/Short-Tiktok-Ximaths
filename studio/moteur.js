@@ -1,5 +1,6 @@
 /* Moteur commun à toutes les vidéos : personnages, décors, affichages, sous-titres.
    moteur(...) renvoie dessine(t) : l'image est une fonction pure du temps t (secondes). */
+import { accessoires } from "./accessoires.js";
 export function moteur({ canvas, nouveau, images, film, cales }) {
   const main = canvas.getContext("2d");
   let c = main; // contexte courant (écran, calque teinté ou vignette de foule)
@@ -252,8 +253,9 @@ export function moteur({ canvas, nouveau, images, film, cales }) {
 
   // ---------- sous-titres et appel ----------
   function sousTitre(t, plan, premier) {
-    const i = cales.caps.findIndex((q) => t >= q[0] && t < q[1]); if (i < 0) return; const [a, , s] = cales.caps[i], L = s.split("~"), hot = s.includes("*"), k = seg(t, a, a + 0.14), z = a <= 0 ? 1 : hot ? lerp(1.35, 1, k * k * k) : lerp(0.8, 1, back(k));
-    let f = premier ? 92 : 80; c.font = `800 ${f}px Montserrat`; const w = Math.max(...L.map((q) => c.measureText(q.replace("*", "")).width)); if (w > 850) f *= 850 / w;
+    const i = cales.caps.findIndex((q) => t >= q[0] && t < q[1]); if (i < 0) return; const [a, , s] = cales.caps[i], L = s.split("~"), hot = s.includes("*"), k = seg(t, a, a + 0.14);
+    let f = premier ? 92 : 80; c.font = `800 ${f}px Montserrat`; const w = Math.max(...L.map((q) => c.measureText(q.replace("*", "")).width)); if (w > 850) f *= 850 / w; const zm = Math.min(1.35, 1000 / Math.min(w, 850)); // un mot fort ne sort jamais du cadre
+    const z = a <= 0 ? 1 : hot ? lerp(zm, 1, k * k * k) : lerp(0.8, 1, back(k));
     const y0 = plan.capY ?? 1333; L.forEach((q, j) => { c.save(); c.translate(540, y0 + j * f * 1.08); c.scale(z, z); txt(q.replace("*", ""), 0, 0, f, q.startsWith("*") ? OR2 : "#fff", 0.22); c.restore(); });
   }
   function appel(t) {
@@ -261,7 +263,7 @@ export function moteur({ canvas, nouveau, images, film, cales }) {
     P("Trouve la solution", 345, 76, "#fff", 0.05); P("et explore plus de défis sur", 422, 46, "#fff", 0.25); P("ximaths.fr", 526, 134, OR2, 0.45); P("Exercice " + film.exercice, 628, 52, "#fff", 0.8);
   }
 
-  const outils = { K, W, H, INK, COUL, lerp, seg, io, out, back, kick, hash, cl, txt, carton, bloc, coche, cross, line, poly, tinted, confetti, man, perso: (e, t) => personnage(e, t, 0, {}) };
+  const outils = { K, W, H, INK, COUL, lerp, seg, io, out, back, kick, hash, cl, txt, carton, bloc, coche, cross, line, poly, tinted, confetti, man, pouf, plumes, perso: (e, t) => personnage(e, t, 0, {}) }; Object.assign(outils, accessoires(outils));
   return (t) => {
     T = t; c = main; c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.imageSmoothingQuality = "medium"; c.fillStyle = "#0b0a12"; c.fillRect(0, 0, W, H); outils.c = c;
     let i = cales.plans.length - 1; while (i > 0 && t < cales.plans[i]) i--; const plan = film.plans[i], deb = cales.plans[i], fin = cales.plans[i + 1] ?? cales.fin, u = t - deb, dec = DECORS[plan.decor], im = images[plan.decor];

@@ -1,11 +1,12 @@
+// L'amorce donnée à whisper reste courte : avec le script entier, il saute le début.
 // Cale le texte connu sur la voix, sans service extérieur : whisper.cpp (modèle base) puis alignement lettre à lettre.
 import fs from "fs"; import os from "os"; import path from "path"; import { sh } from "./outils.mjs"; import { groupes, norme } from "./texte.mjs";
 const WH = path.join(os.homedir(), ".cache/hyperframes/whisper"), BIN = WH + "/whisper.cpp/build/bin/whisper-cli", MOD = WH + "/models/ggml-base.bin", BIAIS = 0.07;
 export const pret = () => fs.existsSync(BIN) && fs.existsSync(MOD);
 export async function ecoute(dir, texte, fils = 2) { // -> [[lettre, instant]]
-  const V = 2, cache = dir + "/lettres.json", cle = fs.statSync(dir + "/voix.mp3").size + ":" + V + ":" + texte; if (fs.existsSync(cache)) { const j = JSON.parse(fs.readFileSync(cache)); if (j.cle === cle) return j; }
+  const V = 3, cache = dir + "/lettres.json", cle = fs.statSync(dir + "/voix.mp3").size + ":" + V + ":" + texte; if (fs.existsSync(cache)) { const j = JSON.parse(fs.readFileSync(cache)); if (j.cle === cle) return j; }
   const tmp = fs.mkdtempSync(os.tmpdir() + "/voix-"); await sh("ffmpeg", ["-v", "error", "-y", "-i", dir + "/voix.mp3", "-ar", "16000", "-ac", "1", tmp + "/v.wav"]);
-  await sh(BIN, ["-m", MOD, "-l", "fr", "-t", String(fils), "-bs", "1", "-bo", "1", "-f", tmp + "/v.wav", "-ojf", "-of", tmp + "/v", "-dtw", "base", "-nfa", "--prompt", texte]);
+  await sh(BIN, ["-m", MOD, "-l", "fr", "-t", String(fils), "-bs", "1", "-bo", "1", "-f", tmp + "/v.wav", "-ojf", "-of", tmp + "/v", "-dtw", "base", "-nfa", "--prompt", "Léo, Mamie, Zoé."]);
   const d = JSON.parse(fs.readFileSync(tmp + "/v.json", "utf8")), L = []; let entendu = "";
   const mots = []; for (const s of d.transcription) { entendu += s.text; for (const t of s.tokens) { if (t.text.startsWith("[_") || t.t_dtw < 0) continue; const p = [t.text.trim(), Math.max(0, t.t_dtw / 100 - BIAIS)]; if (t.text.startsWith(" ") || !mots.length) mots.push([p]); else mots.at(-1).push(p); } }
   for (const m of mots) { const brut = m.map((q) => q[0]).join(""), x = norme(brut), lent = m.flatMap(([q, t]) => [...q.replace(/[^\p{L}\p{N}%€]/gu, "")].map(() => t)); [...x].forEach((q, i) => L.push([q, lent[Math.min(i, lent.length - 1)] ?? m[0][1]])); }
