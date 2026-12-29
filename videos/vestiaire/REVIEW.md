@@ -1,15 +1,12 @@
-# Revue : Le vestiaire (version muette)
+# Revue : Le vestiaire (v3, décors 3D, voix et musique)
 
-**Choix.** Un seul plan de dessin continu (`assets/film.js`, fonction pure du temps) plutôt qu'un fichier par scène : le dézoom de 10 à 10 000 et les personnages traversent plusieurs scènes. Les textes sont dans `index.html` ; accroche et appel à l'action sont des variables.
+**Choix.** Les personnages sont dessinés en code (`assets/film.js`, fonction pure du temps) sur des décors rendus dans Blender (`decors/decors.py`). La voix est l'horloge : `CALE`, dans `index.html`, fait correspondre l'instant de la voix et celui du dessin.
 
-**Vérifié.** Images relues sur toute la durée (1 par seconde) et passages rapides (verdict sur le géant, claque des compteurs). Chiffres : voir `SCRIPT.md`. Les dix manteaux portés forment bien un dérangement.
+**Vérifié.** Fichier final relu à une image par seconde, plus les passages rapides. Paroles confirmées par une transcription indépendante (Whisper). Son mesuré : -14,4 LUFS, crête à -3,4 dBFS, musique 16 dB sous la voix. Chiffres : voir `SCRIPT.md`. Les dix manteaux portés forment bien un dérangement.
 
 **Alertes gardées.**
-- `film_silent` : version muette demandée.
-- `canvas_content_at_edge` : la foule et les invités touchent volontairement les bords.
-- `outside_safe_zone` : léger débord sur YouTube Shorts seulement, la vidéo vise TikTok.
-- `nested_structure`, `track_too_dense` : conséquence du plan continu.
+- `outside_safe_zone` : sous-titres à 70 % de la hauteur, comme dans les références. Garder une légende courte sur TikTok.
+- `line_unread` : groupes de mots brefs, la voix les dit en même temps.
+- `canvas_content_at_edge` : la foule et les décors touchent volontairement les bords.
 
-**Point le plus faible.** De loin, la foule se lit comme une texture ; c'est le dézoom qui fait comprendre que ce sont des personnes.
-
-**Non vérifié.** Lecture sur un vrai téléphone, dans l'application TikTok.
+**Non vérifié.** Le son a été mesuré, pas écouté. Lecture sur un vrai téléphone, dans l'application TikTok.

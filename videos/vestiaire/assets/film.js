@@ -273,7 +273,7 @@
   const brass = (x0, x1) => { const g = c.createLinearGradient(x0, 0, x1, 0); g.addColorStop(0, "#fff0b8"); g.addColorStop(0.35, "#e9a93a"); g.addColorStop(1, "#8a4d14"); return g; };
   function heap(x, y, k) { sprites(); let id = 0; [7, 6, 5, 4, 3, 2, 1].forEach((m, r) => { for (let i = 0; i < m; i++, id++) { const w = Math.abs(Math.sin(T * 5 + id * 2.4)) * 5, hh = 104 * k; c.drawImage(SP[(id * 7) % 20], x + (i - (m - 1) / 2) * 32 * k - hh * 0.35, y - r * 33 * k - w - hh * 0.92, hh * 0.79, hh); } }); }
   function s6(t) { // la balance ; t0 = 27.7
-    const u = t - 27.7, rise = out(seg(u, 0.1, 0.7)), land = u - 3.25; stage("bg-musee", 1.02 + u * 0.004, 540, 1000);
+    const u = t - 27.7, rise = out(seg(u, 0.1, 0.7)), land = u - 5.1; stage("bg-musee", 1.02 + u * 0.004, 540, 1000);
     c.save(); c.globalCompositeOperation = "screen"; // rayons de soleil et poussière dans l'air
     for (const [x0, k] of [[255, 1], [835, 0.8]]) for (let i = 0; i < 2; i++) { const a = x0 - 120 + i * 135, g = c.createLinearGradient(a, 480, a - 330, 1650); g.addColorStop(0, "rgba(255,226,160,0)"); g.addColorStop(0.16, `rgba(255,226,160,${0.32 * k})`); g.addColorStop(1, "rgba(255,200,120,0)"); poly([[a, 480], [a + 105, 480], [a - 180, 1650], [a - 420, 1650]], true); c.fillStyle = g; c.fill(); }
     for (let i = 0; i < 40; i++) { c.beginPath(); c.arc(hash(i) * W + Math.sin(t * 0.6 + i) * 30, 500 + ((hash(i + 3) * 1100 + t * 22) % 1100), 2 + hash(i + 8) * 4, 0, 7); c.fillStyle = `rgba(255,235,190,${0.25 + 0.3 * Math.abs(Math.sin(t + i))})`; c.fill(); } c.restore();
@@ -286,18 +286,18 @@
     const e = ends[0], calm = u > 6.9, fl = land > 0 && !calm ? Math.max(0, Math.sin(cl(land / 0.55) * PI)) * 100 : 0;
     man({ x: e[0], y: e[1] + 342, s: 0.72, own: 1.02, who: 2, seed: 3, coatOf: 3, sun: null, hop: fl, eyes: "wide", mouth: !calm ? "wavy" : u < 7.9 ? "o" : "smile", look: [calm ? 0.2 : 1, calm ? 0 : 0.7], aL: fl > 5 ? [2.2, 2.7] : [0.8, 1.1 + Math.sin(t * 5) * 0.12], aR: fl > 5 ? [2.4, 2.8] : [0.7, 1.3 - Math.sin(t * 5) * 0.12] });
     pan(e, 1); c.restore();
-    const r = ends[1], f = seg(u, 2.85, 3.25), sqh = land > 0 ? 1 - 0.3 * Math.exp(-7 * land) * Math.cos(land * 22) : 1.12; if (f > 0) { c.save(); c.translate(r[0], lerp(-40, r[1] + 344 + dy, f * f)); c.scale(1 / Math.sqrt(sqh), sqh); heap(0, 0, 1.12); c.restore(); } c.save(); c.translate(0, dy); pan(r, 1); c.restore();
+    const r = ends[1], f = seg(u, 4.7, 5.1), sqh = land > 0 ? 1 - 0.3 * Math.exp(-7 * land) * Math.cos(land * 22) : 1.12; if (f > 0) { c.save(); c.translate(r[0], lerp(-40, r[1] + 344 + dy, f * f)); c.scale(1 / Math.sqrt(sqh), sqh); heap(0, 0, 1.12); c.restore(); } c.save(); c.translate(0, dy); pan(r, 1); c.restore();
     const lab = (s, x, y, k, col, z = 48) => { if (k <= 0) return; c.save(); c.translate(x, y); c.scale(k, k); txt(s, 0, 0, z, col); c.restore(); };
-    lab("1 chance", e[0], e[1] + 446, back(seg(u, 2.6, 2.9)), "#fff", 44); lab("sur 10 000", e[0], e[1] + 496, back(seg(u, 2.8, 3.1)), "#fff", 44); lab("10 000", r[0], r[1] + 446, back(seg(u, 5.1, 5.4)), "#fff", 44); lab("invités", r[0], r[1] + 496, back(seg(u, 5.2, 5.5)), "#fff", 44); lab("= 1", PIV[0], PIV[1] - 110, back(seg(u, 7.4, 7.7)), "#ff7a45", 118);
+    lab("1 chance", e[0], e[1] + 446, back(seg(u, 2.6, 2.9)), "#fff", 44); lab("sur 10 000", e[0], e[1] + 496, back(seg(u, 2.8, 3.1)), "#fff", 44); lab("10 000", r[0], r[1] + 446, back(seg(u, 5.3, 5.55)), "#fff", 44); lab("invités", r[0], r[1] + 496, back(seg(u, 5.4, 5.65)), "#fff", 44); lab("= 1", PIV[0], PIV[1] - 110, back(seg(u, 7.4, 7.7)), "#ff7a45", 118);
   }
   function s7(t) { // l'aube : le manteau s'ouvre, le e en jaillit, puis l'appel
     const cta = io(seg(t, 42.6, 43.0)); stage("bg-rue", 1.02 + seg(t, 37.9, 47.5) * 0.05, 540, 900);
-    const inn = back(seg(t, 37.9, 38.35)), ant = seg(t, 39.05, 39.3) * (1 - seg(t, 39.3, 39.4)), op = back(seg(t, 39.3, 39.65)), u = t - 39.3, o = cl(op) * (1 - out(seg(t, 42.45, 42.7)));
+    const inn = back(seg(t, 37.9, 38.35)), ant = seg(t, 39.05, 39.3) * (1 - seg(t, 39.3, 39.4)), op = back(seg(t, 39.3, 39.65)), u = t - 39.3, o = cl(op) * (1 - out(seg(t, 42.6, 42.85)));
     const x = lerp(-300, lerp(540, 500, cta), inn), s = lerp(1.85, 1.5, cta), pt = back(seg(t, 43.6, 43.95)), w = Math.sin(t * 6) * 0.07, SUN = [0.55, 0.2, 0.34];
     if (t > 42.7) { const g = back(seg(t, 43.2, 43.65)), h = back(seg(t, 42.9, 43.35)); pile(165, 1700 + (1 - h) * 1100, 820, 34); tinted("#ff9a6a", 0.08, () => man({ x: 850 + (1 - g) * 500, y: 1590, s: 1.34, own: 1.26, who: 4, seed: 5, coatOf: 3, sun: SUN, eyes: "wide", mouth: "o", look: [-0.5, -1], tilt: -0.08, aL: [0.75, 0.5 + w], aR: [0.75, 0.6 - w] })); }
     tinted("#ff9a6a", 0.08, () => man({ x, y: 1610, s, own: 1.02, who: 2, seed: 3, coatOf: 2, open: o, sun: SUN, sq: (1 - ant * 0.12) * (1 + kick(u, 0.12)), eyes: t < 39 ? "dot" : t < 40.3 ? "wide" : "happy", mouth: t < 39.2 ? "smile" : t < 40.3 ? "o" : "grin", look: t < 39.3 ? [Math.sin(t * 5) * 0.8, 0.3] : [0.1, -0.9], walk: inn < 0.98 ? t * 16 : 0, aL: [lerp(0.8, 1.4, o), lerp(0.55, 1.25, o)], aR: [Math.max(lerp(0.8, 1.4, o), 1.85 * pt), Math.max(lerp(0.55, 1.25, o), (2.8 + w) * pt)] }));
     if (t > 39.32) { // le e : jaillit du manteau, puis se pose en haut
-      const a = seg(t, 39.32, 39.75), r = io(seg(t, 40.0, 40.45)), gone = 1 - out(seg(t, 42.5, 42.75)), z = lerp(back(a) * 640, 250, r) * gone, ex = lerp(540, 806, r), ey = lerp(lerp(1270, 660, out(a)), 442, r), im = IMG("im-e");
+      const a = seg(t, 39.32, 39.75), r = io(seg(t, 40.0, 40.45)), gone = 1 - out(seg(t, 42.62, 42.8)), z = lerp(back(a) * 640, 250, r) * gone, ex = lerp(540, 806, r), ey = lerp(lerp(1270, 660, out(a)), 442, r), im = IMG("im-e");
       if (z > 2) { c.save(); c.translate(ex, ey); if (r < 1) { c.save(); c.rotate(t * 0.5); for (let i = 0; i < 14; i++) { c.rotate((2 * PI) / 14); poly([[0, 0], [-44, -1100], [44, -1100]], true); c.fillStyle = `rgba(255,226,150,${0.26 * a * (1 - r)})`; c.fill(); } c.restore(); } c.rotate(Math.sin(t * 2.2) * 0.05); c.drawImage(im, -z / 2, -z / 2, z, z); c.restore(); }
     }
   }

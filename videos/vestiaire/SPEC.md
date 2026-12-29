@@ -1,6 +1,6 @@
 GOAL:    le spectateur prend parti pour Léo, parie avec lui, se trompe, et veut savoir pourquoi e apparaît
-OUTPUT:  HyperFrames, 1080x1920, 30 fps, muet à la demande
-TIME:    48,2 s = 1446 images
+OUTPUT:  HyperFrames, 1080x1920, 30 fps, voix off et musique ElevenLabs
+TIME:    48,9 s = 1467 images
 LOOK:    références fournies : stickman 2D habillé posé dans un décor 3D éclairé
          personnage : tête blanche ombrée, contour noir épais, corps en poire habillé, bras et jambes fins, mitaines, bottines, ombre au sol
          décor : sept lieux modélisés dans Blender (decors/decors.py), lumière chaude, couleurs saturées

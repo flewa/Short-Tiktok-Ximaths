@@ -26,7 +26,7 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="48.2" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="48.9" data-width="1080" data-height="1920">
       <canvas id="world" width="1080" height="1920"></canvas>
       <div id="sets" aria-hidden="true">
         <img id="bg-cuisine" src="assets/decors/cuisine.jpg" alt="" /><img id="bg-vestiaire" src="assets/decors/vestiaire.jpg" alt="" /><img id="bg-noir" src="assets/decors/vestiaire_noir.jpg" alt="" />
@@ -34,69 +34,69 @@
         <img id="im-pile" src="assets/decors/pile.png" alt="" /><img id="im-caisse" src="assets/decors/caisse.png" alt="" /><img id="im-e" src="assets/decors/e3d.png" alt="" />
       </div>
 
+      <audio id="voix" class="clip" src="assets/audio/voix-mix.mp3" data-start="0" data-duration="45.5" data-track-index="8" data-volume="0.76"></audio>
+      <audio id="musique" class="clip" src="assets/audio/musique-mix.mp3" data-start="0" data-duration="48.9" data-track-index="9" data-volume="0.76"></audio>
+
       <!-- sous-titres -->
-      <div id="s00" class="cap clip" data-start="0" data-duration="1.55" data-track-index="2"><span class="l">Si personne</span><span class="l">n’a son manteau,</span></div>
-      <div id="s01" class="cap clip" data-start="1.55" data-duration="0.55" data-track-index="2"><span class="l">Léo lave</span></div>
-      <div id="s02" class="cap clip" data-start="2.1" data-duration="1.1" data-track-index="2"><span class="l c">TOUT !</span></div>
-      <div id="s03" class="cap clip" data-start="3.2" data-duration="0.75" data-track-index="2"><span class="l">10 invités,</span></div>
-      <div id="s04" class="cap clip" data-start="3.95" data-duration="0.75" data-track-index="2"><span class="l">10 manteaux…</span></div>
-      <div id="s05" class="cap clip" data-start="4.7" data-duration="0.55" data-track-index="2"><span class="l c">panne</span></div>
-      <div id="s06" class="cap clip" data-start="5.25" data-duration="0.75" data-track-index="2"><span class="l c">de courant !</span></div>
-      <div id="s07" class="cap clip" data-start="6" data-duration="0.8" data-track-index="2"><span class="l">Chacun attrape</span></div>
-      <div id="s08" class="cap clip" data-start="6.8" data-duration="0.6" data-track-index="2"><span class="l">un manteau</span></div>
-      <div id="s09" class="cap clip" data-start="7.4" data-duration="1.1" data-track-index="2"><span class="l c">au hasard.</span></div>
-      <div id="s10" class="cap clip" data-start="8.5" data-duration="0.55" data-track-index="2"><span class="l">Quelqu’un</span></div>
-      <div id="s11" class="cap clip" data-start="9.05" data-duration="0.8" data-track-index="2"><span class="l c">a le sien ?</span></div>
-      <div id="s12" class="cap clip" data-start="9.85" data-duration="0.45" data-track-index="2"><span class="l">Raté.</span></div>
-      <div id="s13" class="cap clip" data-start="10.3" data-duration="0.45" data-track-index="2"><span class="l">Raté.</span></div>
-      <div id="s14" class="cap clip" data-start="10.75" data-duration="0.5" data-track-index="2"><span class="l">Encore raté.</span></div>
-      <div id="s15" class="cap clip" data-start="11.25" data-duration="1.25" data-track-index="2"><span class="l">Plus qu’un…</span></div>
-      <div id="s16" class="cap clip" data-start="12.5" data-duration="1.1" data-track-index="2"><span class="l c">PERDU !</span></div>
-      <div id="s17" class="cap clip" data-start="13.6" data-duration="0.8" data-track-index="2"><span class="l">Revanche :</span></div>
-      <div id="s18" class="cap clip" data-start="14.4" data-duration="1.9" data-track-index="2"><span class="l c">10 000 invités !</span></div>
-      <div id="s19" class="cap clip" data-start="16.3" data-duration="0.9" data-track-index="2"><span class="l">Sur 10 000,</span></div>
-      <div id="s20" class="cap clip" data-start="17.2" data-duration="0.8" data-track-index="2"><span class="l">quelqu’un aura</span></div>
-      <div id="s21" class="cap clip" data-start="18" data-duration="0.8" data-track-index="2"><span class="l c">FORCÉMENT</span></div>
-      <div id="s22" class="cap clip" data-start="18.8" data-duration="0.8" data-track-index="2"><span class="l">le sien !</span></div>
-      <div id="s23" class="cap clip" data-start="19.6" data-duration="0.6" data-track-index="2"><span class="l">Tu paries</span></div>
-      <div id="s24" class="cap clip" data-start="20.2" data-duration="0.7" data-track-index="2"><span class="l c">avec lui ?</span></div>
-      <div id="s25" class="cap clip" data-start="20.9" data-duration="0.5" data-track-index="2"><span class="l">3…</span></div>
-      <div id="s26" class="cap clip" data-start="21.4" data-duration="0.5" data-track-index="2"><span class="l">2…</span></div>
-      <div id="s27" class="cap clip" data-start="21.9" data-duration="0.5" data-track-index="2"><span class="l">1…</span></div>
-      <div id="s28" class="cap clip" data-start="22.4" data-duration="0.9" data-track-index="2"><span class="l">Risque de perdre</span></div>
-      <div id="s29" class="cap clip" data-start="23.3" data-duration="0.8" data-track-index="2"><span class="l">à 10 invités :</span></div>
-      <div id="s30" class="cap clip" data-start="24.1" data-duration="1.4" data-track-index="2"><span class="l">et à 10 000 ?</span></div>
-      <div id="s31" class="cap clip" data-start="25.5" data-duration="0.75" data-track-index="2"><span class="l c">36,8 %</span></div>
-      <div id="s32" class="cap clip" data-start="26.25" data-duration="1.45" data-track-index="2"><span class="l c">aussi !</span></div>
-      <div id="s33" class="cap clip" data-start="27.7" data-duration="0.6" data-track-index="2"><span class="l">Pourquoi</span></div>
-      <div id="s34" class="cap clip" data-start="28.3" data-duration="1.3" data-track-index="2"><span class="l c">le même risque ?!</span></div>
-      <div id="s35" class="cap clip" data-start="29.6" data-duration="0.7" data-track-index="2"><span class="l">Chacun a</span></div>
-      <div id="s36" class="cap clip" data-start="30.3" data-duration="0.7" data-track-index="2"><span class="l">1 chance</span></div>
-      <div id="s37" class="cap clip" data-start="31" data-duration="1" data-track-index="2"><span class="l c">sur 10 000.</span></div>
-      <div id="s38" class="cap clip" data-start="32" data-duration="0.8" data-track-index="2"><span class="l">Mais ils sont</span></div>
-      <div id="s39" class="cap clip" data-start="32.8" data-duration="1.5" data-track-index="2"><span class="l c">10 000 à essayer.</span></div>
-      <div id="s40" class="cap clip" data-start="34.3" data-duration="0.8" data-track-index="2"><span class="l">En moyenne,</span></div>
-      <div id="s41" class="cap clip" data-start="35.1" data-duration="0.7" data-track-index="2"><span class="l c">1 seul</span></div>
-      <div id="s42" class="cap clip" data-start="35.8" data-duration="0.8" data-track-index="2"><span class="l">retrouve le sien.</span></div>
-      <div id="s43" class="cap clip" data-start="36.6" data-duration="0.5" data-track-index="2"><span class="l">À 10</span></div>
-      <div id="s44" class="cap clip" data-start="37.1" data-duration="0.8" data-track-index="2"><span class="l">comme à 10 000.</span></div>
-      <div id="s45" class="cap clip" data-start="37.9" data-duration="1.4" data-track-index="2"><span class="l">Et ce 36,8 % ?</span></div>
-      <div id="s46" class="cap clip" data-start="39.3" data-duration="1.1" data-track-index="2"><span class="l c">Il cache un e !</span></div>
-      <div id="s47" class="cap clip" data-start="40.4" data-duration="0.8" data-track-index="2"><span class="l">L’exponentielle</span></div>
-      <div id="s48" class="cap clip" data-start="41.2" data-duration="0.6" data-track-index="2"><span class="l">se cachait</span></div>
-      <div id="s49" class="cap clip" data-start="41.8" data-duration="1" data-track-index="2"><span class="l c">dans le vestiaire !</span></div>
-      <div id="s50" class="cap clip" data-start="42.8" data-duration="1.3" data-track-index="2"><span class="l">Mais pourquoi e ?</span></div>
-      <div id="s51" class="cap clip" data-start="44.1" data-duration="1.1" data-track-index="2"><span class="l c">La réponse ?</span></div>
-      <div id="s52" class="cap clip" data-start="45.2" data-duration="1.1" data-track-index="2"><span class="l">À toi</span></div>
-      <div id="s53" class="cap clip" data-start="46.3" data-duration="1.2" data-track-index="2"><span class="l c">de la trouver !</span></div>
+      <div id="s00" class="cap clip" data-start="0" data-duration="1.92" data-track-index="2"><span class="l">Si personne</span><span class="l">n’a son manteau,</span></div>
+      <div id="s01" class="cap clip" data-start="1.92" data-duration="0.68" data-track-index="2"><span class="l">Léo lave</span></div>
+      <div id="s02" class="cap clip" data-start="2.6" data-duration="0.68" data-track-index="2"><span class="l c">TOUT !</span></div>
+      <div id="s03" class="cap clip" data-start="3.28" data-duration="0.92" data-track-index="2"><span class="l">10 invités,</span></div>
+      <div id="s04" class="cap clip" data-start="4.2" data-duration="1.06" data-track-index="2"><span class="l">10 manteaux…</span></div>
+      <div id="s05" class="cap clip" data-start="5.26" data-duration="0.98" data-track-index="2"><span class="l c">panne de courant !</span></div>
+      <div id="s06" class="cap clip" data-start="6.24" data-duration="0.68" data-track-index="2"><span class="l">Chacun attrape</span></div>
+      <div id="s07" class="cap clip" data-start="6.92" data-duration="0.4" data-track-index="2"><span class="l">un manteau</span></div>
+      <div id="s08" class="cap clip" data-start="7.32" data-duration="0.82" data-track-index="2"><span class="l c">au hasard.</span></div>
+      <div id="s09" class="cap clip" data-start="8.14" data-duration="1.48" data-track-index="2"><span class="l">Quelqu’un</span><span class="l c">a le sien ?</span></div>
+      <div id="s10" class="cap clip" data-start="9.76" data-duration="0.96" data-track-index="2"><span class="l">Raté.</span></div>
+      <div id="s11" class="cap clip" data-start="10.72" data-duration="0.88" data-track-index="2"><span class="l">Raté.</span></div>
+      <div id="s12" class="cap clip" data-start="11.6" data-duration="1.25" data-track-index="2"><span class="l">Encore raté.</span></div>
+      <div id="s13" class="cap clip" data-start="12.85" data-duration="0.95" data-track-index="2"><span class="l">Plus qu’un…</span></div>
+      <div id="s14" class="cap clip" data-start="13.8" data-duration="0.89" data-track-index="2"><span class="l c">PERDU !</span></div>
+      <div id="s15" class="cap clip" data-start="14.69" data-duration="0.64" data-track-index="2"><span class="l">Revanche :</span></div>
+      <div id="s16" class="cap clip" data-start="15.33" data-duration="1.1" data-track-index="2"><span class="l c">10 000 invités !</span></div>
+      <div id="s17" class="cap clip" data-start="16.43" data-duration="0.65" data-track-index="2"><span class="l">Sur 10 000,</span></div>
+      <div id="s18" class="cap clip" data-start="17.08" data-duration="0.6" data-track-index="2"><span class="l">quelqu’un aura</span></div>
+      <div id="s19" class="cap clip" data-start="17.68" data-duration="0.44" data-track-index="2"><span class="l c">FORCÉMENT</span></div>
+      <div id="s20" class="cap clip" data-start="18.12" data-duration="0.68" data-track-index="2"><span class="l">le sien !</span></div>
+      <div id="s21" class="cap clip" data-start="18.8" data-duration="0.4" data-track-index="2"><span class="l">Tu paries</span></div>
+      <div id="s22" class="cap clip" data-start="19.2" data-duration="0.83" data-track-index="2"><span class="l c">avec lui ?</span></div>
+      <div id="s23" class="cap clip" data-start="20.03" data-duration="0.81" data-track-index="2"><span class="l">3…</span></div>
+      <div id="s24" class="cap clip" data-start="20.84" data-duration="0.8" data-track-index="2"><span class="l">2…</span></div>
+      <div id="s25" class="cap clip" data-start="21.64" data-duration="0.67" data-track-index="2"><span class="l">1…</span></div>
+      <div id="s26" class="cap clip" data-start="22.31" data-duration="0.73" data-track-index="2"><span class="l">Risque de perdre</span></div>
+      <div id="s27" class="cap clip" data-start="23.04" data-duration="1.01" data-track-index="2"><span class="l">à 10 invités :</span></div>
+      <div id="s28" class="cap clip" data-start="24.05" data-duration="1.33" data-track-index="2"><span class="l">36,8 %.</span></div>
+      <div id="s29" class="cap clip" data-start="25.75" data-duration="1.39" data-track-index="2"><span class="l">Et à 10 000 ?</span></div>
+      <div id="s30" class="cap clip" data-start="27.35" data-duration="0.77" data-track-index="2"><span class="l c">36,8 %</span></div>
+      <div id="s31" class="cap clip" data-start="28.12" data-duration="1.22" data-track-index="2"><span class="l c">aussi !</span></div>
+      <div id="s32" class="cap clip" data-start="29.34" data-duration="1.13" data-track-index="2"><span class="l">Pourquoi</span><span class="l c">le même risque ?</span></div>
+      <div id="s33" class="cap clip" data-start="30.47" data-duration="0.69" data-track-index="2"><span class="l">Chacun a</span></div>
+      <div id="s34" class="cap clip" data-start="31.16" data-duration="0.44" data-track-index="2"><span class="l">1 chance</span></div>
+      <div id="s35" class="cap clip" data-start="31.6" data-duration="0.84" data-track-index="2"><span class="l c">sur 10 000.</span></div>
+      <div id="s36" class="cap clip" data-start="32.44" data-duration="0.48" data-track-index="2"><span class="l">Mais ils sont</span></div>
+      <div id="s37" class="cap clip" data-start="32.92" data-duration="1.12" data-track-index="2"><span class="l c">10 000 à essayer.</span></div>
+      <div id="s38" class="cap clip" data-start="34.04" data-duration="0.68" data-track-index="2"><span class="l">En moyenne,</span></div>
+      <div id="s39" class="cap clip" data-start="34.72" data-duration="0.32" data-track-index="2"><span class="l c">1 seul</span></div>
+      <div id="s40" class="cap clip" data-start="35.04" data-duration="1.07" data-track-index="2"><span class="l">retrouve le sien.</span></div>
+      <div id="s41" class="cap clip" data-start="36.11" data-duration="0.37" data-track-index="2"><span class="l">À 10</span></div>
+      <div id="s42" class="cap clip" data-start="36.48" data-duration="1.01" data-track-index="2"><span class="l">comme à 10 000.</span></div>
+      <div id="s43" class="cap clip" data-start="37.49" data-duration="1.49" data-track-index="2"><span class="l">Et ce 36,8 % ?</span></div>
+      <div id="s44" class="cap clip" data-start="39.2" data-duration="1.17" data-track-index="2"><span class="l c">Il cache un e !</span></div>
+      <div id="s45" class="cap clip" data-start="40.37" data-duration="0.75" data-track-index="2"><span class="l">L’exponentielle</span></div>
+      <div id="s46" class="cap clip" data-start="41.12" data-duration="0.51" data-track-index="2"><span class="l">se cachait</span></div>
+      <div id="s47" class="cap clip" data-start="41.63" data-duration="1.01" data-track-index="2"><span class="l c">dans le vestiaire !</span></div>
+      <div id="s48" class="cap clip" data-start="42.64" data-duration="1.17" data-track-index="2"><span class="l">Mais pourquoi e ?</span></div>
+      <div id="s49" class="cap clip" data-start="43.81" data-duration="0.86" data-track-index="2"><span class="l c">La réponse ?</span></div>
+      <div id="s50" class="cap clip" data-start="44.67" data-duration="1.59" data-track-index="2"><span class="l">À toi</span><span class="l c">de la trouver !</span></div>
       <!-- /sous-titres -->
 
-      <div id="t-e" class="t clip" data-start="38.2" data-duration="4.4" data-track-index="3" style="top:380px;height:130px;font-size:106px;line-height:1.15">
+      <div id="t-e" class="t clip" data-start="37.7" data-duration="4.75" data-track-index="3" style="top:380px;height:130px;font-size:106px;line-height:1.15">
         <span id="e-val" style="position:absolute;left:0;top:0;white-space:nowrap">36,8 %</span>
         <svg id="e-app" style="position:absolute;left:398px;top:26px" width="86" height="76" viewBox="-6 -6 104 92" fill="none" stroke-linecap="round"><g stroke="#15120f" stroke-width="27"><path d="M10 28C24 10 36 12 46 22S70 32 82 14" /><path d="M10 62C24 44 36 46 46 56S70 66 82 48" /></g><g stroke="#fff" stroke-width="12"><path d="M10 28C24 10 36 12 46 22S70 32 82 14" /><path d="M10 62C24 44 36 46 46 56S70 66 82 48" /></g></svg>
         <span id="e-one" style="position:absolute;left:512px;top:0;white-space:nowrap">1/</span>
       </div>
-      <div id="t-cta" class="t clip" data-start="42.9" data-duration="4.6" data-track-index="3" style="top:300px">
+      <div id="t-cta" class="t clip" data-start="42.7" data-duration="5.5" data-track-index="3" style="top:300px">
         <span class="l" id="cta-1" style="font-size:76px" data-var-text="cta1">Trouve la solution</span>
         <span class="l" id="cta-2" style="font-size:46px;margin-top:14px" data-var-text="cta2">et explore plus de défis sur</span>
         <span class="l c" id="cta-3" style="font-size:134px;line-height:1.25" data-var-text="site">ximaths.fr</span>
@@ -107,18 +107,21 @@
     <script src="assets/film.js"></script>
     <script>
       const tl = gsap.timeline({ paused: true });
-      const D = 48.2, clock = { t: 0 };
+      const D = 48.9, clock = { t: 0 };
+      // La voix est l'horloge : [instant de la voix, instant du dessin], interpolé entre deux repères.
+      const CALE = [[0, 0], [2.6, 2.05], [3.25, 3.2], [5.26, 4.7], [6.2, 6], [8.12, 8.5], [9.76, 9.45], [12.85, 11.25], [13.8, 12.5], [14.66, 13.6], [16.4, 16.3], [18.78, 19.6], [22.28, 22.4], [24.05, 23.4], [25.7, 23.8], [27.1, 25.1], [27.35, 25.5], [29.3, 27.7], [31.16, 30.3], [32.95, 32.8], [34.04, 34.3], [34.75, 35.1], [37.47, 37.9], [39.2, 39.0], [39.84, 39.36], [40.5, 40.5], [42.62, 42.8], [48.2, 47.5], [48.9, 48.2]];
+      const dessin = (t) => { let i = 1; while (i < CALE.length - 1 && t > CALE[i][0]) i++; const [a, x] = CALE[i - 1], [b, y] = CALE[i]; return x + ((y - x) * (t - a)) / (b - a); };
       // Le dessin suit le temps de la timeline, image par image.
-      tl.to(clock, { t: D, duration: D, ease: "none", onUpdate: () => drawFilm(clock.t) }, 0);
+      tl.to(clock, { t: D, duration: D, ease: "none", onUpdate: () => drawFilm(dessin(clock.t)) }, 0);
       // Sous-titres : chaque groupe de mots saute à l'écran.
       document.querySelectorAll(".cap").forEach((el) => {
         const at = +el.dataset.start, hot = el.querySelector(".c");
         if (at > 0) tl.fromTo(el.querySelectorAll(".l"), { scale: hot ? 1.35 : 0.8 }, { scale: 1, duration: 0.14, ease: hot ? "power3.in" : "back.out(2.5)" }, at);
       });
       const pop = (els, at, from = 0.4) => tl.fromTo(els, { opacity: 0, scale: from }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.2)" }, at);
-      pop("#e-val", 38.25); pop("#e-app", 39.95); pop("#e-one", 40.1);
-      pop("#cta-1", 43.0); pop("#cta-2", 43.3); pop("#cta-3", 43.6, 0.2); pop("#cta-4", 44.3);
-      const redraw = () => drawFilm(clock.t);
+      pop("#e-val", 37.76); pop("#e-app", 40.3); pop("#e-one", 40.4);
+      pop("#cta-1", 42.8); pop("#cta-2", 43.1); pop("#cta-3", 43.4, 0.2); pop("#cta-4", 44.0);
+      const redraw = () => drawFilm(dessin(clock.t));
       redraw(); document.fonts.load('800 54px Montserrat').then(redraw); window.addEventListener("load", redraw);
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
