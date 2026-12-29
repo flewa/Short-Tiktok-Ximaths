@@ -177,7 +177,7 @@
   const confetti = (n, t, y0, y1) => { const cs = ["#ffd25a", "#ff6b4a", "#4fb3e8", "#8fd16a", "#fff"]; for (let i = 0; i < n; i++) { const u = (hash(i) + t * (0.12 + hash(i + 3) * 0.12)) % 1; c.save(); c.translate(hash(i + 7) * W + Math.sin(t * 2 + i) * 24, lerp(y0, y1, u)); c.rotate(t * 3 + i); c.fillStyle = cs[i % 5]; c.fillRect(-8, -4 * Math.abs(Math.sin(t * 5 + i)) - 1, 16, 8 * Math.abs(Math.sin(t * 5 + i)) + 2); c.restore(); } };
 
   // ---------- instants de la voix (secondes) ----------
-  const K = { poulet: 2.3, course: 3.0, min50: 4.6, traine: 7.0, chien: 7.8, pari: 9.0, km1: 10.9, pile: 12.1, verif: 12.9, km5: 13.7, km4: 14.9, km0: 16.1, jamais: 17.3, gagne: 18.4, sauf: 19.6, decale: 22.5, lent: 23.6, rapide: 24.6, entre: 25.4, pile5: 26.6, perdu: 27.7, double: 28.8, km3: 30.0, min15: 31.0, d3: 33.7, d2: 34.4, d1: 35.1, r1445: 35.9, partout: 37.0, pourquoi: 38.4, dix: 40.6, trois: 43.0, reste: 44.5, retard: 46.0, deux5: 47.6, toi: 49.6, fin: 53.0 };
+  const K = { poulet: 2.48, course: 3.47, min50: 4.68, traine: 7.24, chien: 7.96, pari: 9.24, km1: 11.48, pile: 13.32, verif: 13.71, km5: 14.68, km4: 16.25, km0: 17.72, jamais: 19.24, gagne: 20.65, sauf: 21.87, decale: 24.6, lent: 25.77, rapide: 26.57, entre: 27.51, pile5: 28.57, perdu: 30.01, double: 30.68, km3: 31.88, min15: 32.72, d3: 35.28, d2: 36.07, d1: 36.68, r1445: 37.32, partout: 38.76, pourquoi: 39.56, dix: 41.96, trois: 44.04, reste: 44.79, retard: 45.96, deux5: 47.48, toi: 49.64, fin: 53.7 };
   const CARTE = [[540,1235],[566,1231],[592,1228],[617,1224],[643,1220],[669,1217],[695,1213],[720,1209],[746,1204],[772,1200],[798,1195],[823,1190],[848,1184],[874,1178],[898,1170],[920,1156],[909,1136],[885,1126],[860,1119],[835,1112],[809,1107],[784,1102],[758,1097],[732,1093],[707,1089],[681,1085],[655,1081],[630,1077],[604,1073],[578,1069],[552,1065],[526,1062],[501,1058],[475,1054],[449,1050],[423,1046],[398,1042],[372,1038],[346,1033],[321,1029],[295,1024],[270,1018],[244,1012],[219,1005],[195,996],[178,978],[197,961],[221,952],[246,945],[272,938],[297,933],[323,928],[348,923],[374,919],[400,914],[425,910],[451,906],[477,902],[502,898],[528,894],[554,890],[580,886],[605,882],[631,878],[657,874],[683,869],[708,865],[734,860],[759,855],[785,849],[810,843],[835,836],[860,827],[881,812],[869,792],[845,782],[820,774],[795,768],[770,762],[744,756],[719,751],[693,747],[667,742],[642,738],[616,733],[590,729],[565,725],[539,720],[513,716],[488,712],[462,708],[436,703],[410,699],[385,694],[359,689],[334,684],[308,678],[283,671],[258,664],[234,654],[218,635]]; // tracé écrit par decors.py
 
   // ---------- la course : temps de passage exact (minutes) au kilomètre s ----------
@@ -250,7 +250,7 @@
   const X0 = (t) => 760 * (Math.min(t, K.traine) - K.course) + 230 * cl(t - K.traine, 0, K.chien - K.traine) + 900 * Math.max(0, t - K.chien);
   function a1(t) { // la course, vue de côté
     const im = IMG("bg-parcours"), L = im.naturalWidth * (H / im.naturalHeight), x = Math.min(L - W - 10, 60 + X0(t) * 0.62), slow = t > K.traine && t < K.chien, dog = t - K.chien, w = X0(t) / 46;
-    const sh = slow ? 0 : 5; c.drawImage(im, -x, Math.sin(t * 24) * sh * 0.5, L, H);
+    const sh = slow ? 0 : 5; c.drawImage(im, -x, Math.sin(t * 24) * sh * 0.5 - 6, L, H + 12);
     if (!slow) { c.lineCap = "round"; for (let i = 0; i < 9; i++) { const y = 1080 + hash(i) * 560, q = W - ((t * 2300 + hash(i + 5) * 1900) % 1900); c.globalAlpha = 0.6; poly([[q, y], [q + 220, y]]); line("#fff", 7); } c.globalAlpha = 1; }
     const px = lerp(620, dog > 0 ? 730 : 560, dog > 0 ? io(cl(dog / 0.5)) : io(seg(t, K.traine, K.traine + 0.4)));
     if (dog > -0.1) chien(lerp(-330, 235, out(cl((dog + 0.1) / 0.7))) + Math.sin(t * 5) * 22, 1712, 1.32, t * 17);
@@ -265,7 +265,7 @@
     const k = back(seg(t, K.km1, K.km1 + 0.3)); carton(540, 800, k * (1 + kick(p, 0.3)), "1 km", p > 0 ? "5:00" : "?", OK);
   }
   const KM = ["km5", "km4", "km0"];
-  function bas(t, l, m) { mamie({ x: 330, y: 1800, s: 1.02, sun: AR, ...m }); (l.bird ? man : leo)({ x: 750, y: 1800, s: 1.12, who: 2, own: 1.02, seed: 3, sun: AR, ...l }); }
+  function bas(t, l, m) { mamie({ x: 330, y: 1862, s: 0.93, sun: AR, ...m }); (l.bird ? man : leo)({ x: 750, y: 1862, s: 0.99, who: 2, own: 1.02, seed: 3, sun: AR, ...l }); }
   function a3(t) { // on vérifie de borne en borne
     const n = t < K.km5 ? -1 : t < K.km4 ? 0 : t < K.km0 ? 1 : t < K.jamais ? 2 : 3, win = t - K.gagne, b = Math.sin(t * 9); stage("bg-carte", 1.0 + seg(t, K.verif, K.sauf) * 0.03, 540, 950);
     if (n >= 0 && n < 3) { const at = K[KM[n]], u = t - at; for (let i = 0; i < n; i++) fenetre(i, 1, "#8b93b8"); fenetre(n, lerp(0.02, 1, out(cl(u / 0.3))), n === 0 ? ROUGE : BLEU); }
@@ -279,7 +279,7 @@
   function a4(t) { // la fenêtre glisse : de trop lent à trop rapide, elle passe par 5:00
     const s = depart(t), m = chrono(s, 1), u = t - K.pile5, ok = u >= 0, col = ok ? OK : m > 5 ? ROUGE : BLEU, z = 1.03 + 0.2 * io(seg(t, K.sauf, K.sauf + 0.8)) * (1 - io(seg(t, K.pile5 + 0.05, K.pile5 + 0.4)) * 0.4);
     c.save(); stage("bg-carte", z, 900, 1290, ok && u < 0.25 ? 14 : 0); bornes(1); fenetre(s, 1, col); if (ok) { c.save(); c.globalAlpha = cl(1 - u / 0.6); trait(s, s + 1); line("#fff", 60 + u * 200); c.restore(); } c.restore();
-    carton(540, 330, 1 + kick(u, 0.3) + (t < K.decale ? 0 : 0), ok ? "PILE !" : t < K.lent ? "1 km" : m > 5 ? "trop lent" : "trop rapide", mn(m), ok ? OK : m > 5 ? "#ff8a70" : "#8fd0ff");
+    carton(540, 330, 1 + kick(u, 0.3) + (t < K.decale ? 0 : 0), ok ? "PILE !" : t < K.lent || t > K.entre ? "1 km" : m > 5 ? "trop lent" : "trop rapide", ok ? "5:00" : m < 5 ? mn(Math.floor(m * 60 + 1e-6) / 60) : mn(m), ok ? OK : m > 5 ? "#ff8a70" : "#8fd0ff");
     bas(t, { eyes: "wide", mouth: ok ? "jaw" : t > K.rapide ? "wavy" : "o", look: [-0.4, -1], aL: ok ? [2.3, 2.6] : [0.6, 1.2], aR: ok ? [2.3, 2.6] : [0.6, 1.2] }, { eyes: ok ? "happy" : "dot", mouth: "grin", look: [0.4, -1], hop: ok ? Math.abs(Math.sin(t * 10)) * 50 : 0, aL: [0.7, 1], aR: [2.1, 2.6 + Math.sin(t * 9) * 0.15] });
   }
   function a5(t) { // perdu : gros plan sur le poulet
@@ -290,35 +290,35 @@
     const rev = t - K.r1445, n = t < K.d3 ? 0 : t < K.d2 ? 3 : t < K.d1 ? 2 : 1, cnt = n && rev < 0, u = n ? t - K["d" + n] : 0, b = Math.sin(t * 8), km = t > K.km3; stage("bg-stade", 1.03 + seg(t, K.double, K.r1445) * 0.07, 540, 1000, rev > 0 && rev < 0.3 ? 18 : 0);
     const y = 725; if (rev > 0) { txt("3 km", 540, y - 125, 84, "#fff", 0.16); c.save(); c.translate(540, y + 45); c.scale(1 + kick(rev, 0.3), 1 + kick(rev, 0.3)); txt("14:45", 0, 0, 186, ROUGE, 0.14); c.restore(); }
     else if (cnt) { c.save(); c.translate(540, y); const z = 1.6 - 0.6 * out(cl(u / 0.25)); c.scale(z, z); txt(n, 0, 0, 330, OK, 0.1); c.restore(); }
-    else { const k = back(seg(t, K.km3, K.km3 + 0.3)), q = back(seg(t, K.min15, K.min15 + 0.3)); if (k > 0) { c.save(); c.translate(540, y - 125); c.scale(k, k); txt("3 km", 0, 0, 110, "#fff", 0.16); c.restore(); } if (q > 0) { c.save(); c.translate(540, y + 50); c.scale(q, q); txt("15:00 ?", 0, 0, 140, OK, 0.14); c.restore(); } if (!km) txt("× 2", 540, y, 240 * (1 + kick(t - K.double, 0.3)), OK, 0.12); }
+    else { const k = back(seg(t, K.km3, K.km3 + 0.3)), q = back(seg(t, K.min15, K.min15 + 0.3)); if (k > 0) { c.save(); c.translate(540, y - 125); c.scale(k, k); txt("3 km", 0, 0, 110, "#fff", 0.16); c.restore(); } if (q > 0) { c.save(); c.translate(540, y + 50); c.scale(q, q); txt("15:00 ?", 0, 0, 140, OK, 0.14); c.restore(); } if (!km) txt("× 2", 540, y, 240 * (1 + kick(t - K.double - 0.5, 0.3)), OK, 0.12); }
     tinted("#6f7dff", 0.09, () => duo(t, { bird: 1, y: 1660, eyes: rev > 0 ? "happy" : "wide", mouth: rev > 0 ? "grin" : cnt ? "wavy" : "o", look: rev > 0 ? [0, -0.5] : cnt ? [-0.3, -1] : [-1, 0], hop: rev > 0 ? Math.abs(Math.sin(t * 10)) * 50 : 0, aL: rev > 0 ? [2.2, 2.6] : [0.6, 0.4 + b * 0.08], aR: rev > 0 ? [2.2, 2.6] : [0.6, 0.4 - b * 0.08] }, { eyes: rev > 0 ? "wide" : cnt ? "wide" : "dot", mouth: rev > 0 ? "jaw" : "grin", look: rev > 0 || cnt ? [0.3, -1] : [0.8, 0], sq: 1 + kick(t - K.double, 0.12), aL: [0.8, 1.1], aR: rev > 0 ? [0.5, 0.3] : [1.6, 2.4 + b * 0.15] }, 0.94));
   }
   function a7(t) { // partout : la fenêtre de 3 km balaie tout le parcours
-    const u = t - K.partout, s = 7 * io(seg(t, K.partout + 0.05, K.pourquoi - 0.15)); stage("bg-carte", 1.02, 540, 950); fenetre(s, 3, ROUGE); bornes(1); carton(540, 330, 1 + kick(u, 0.2), "3 km, partout", mn(chrono(s, 3)), "#ff8a70", 520);
+    const u = t - K.partout, s = 7 * io(seg(t, K.partout + 0.05, K.pourquoi + 0.6)); stage("bg-carte", 1.02, 540, 950); fenetre(s, 3, ROUGE); bornes(1); carton(540, 330, 1 + kick(u, 0.2), "3 km, partout", mn(chrono(s, 3)), "#ff8a70", 520);
     bas(t, { bird: 1, eyes: "happy", mouth: "grin", hop: Math.abs(Math.sin(t * 10)) * 40, aL: [2.2, 2.6], aR: [2.2, 2.6] }, { eyes: "wide", mouth: "jaw", look: [0.4, -1], aL: [2.3, 2.5], aR: [2.3, 2.5] });
   }
   function bloc(x, y, w, h, col, s, z = 46) { if (w < 4) return; c.beginPath(); c.roundRect(x + 4, y, w - 8, h, 12); c.fillStyle = col; c.fill(); line(INK, 7); c.save(); c.clip(); c.fillStyle = "rgba(255,255,255,0.28)"; c.fillRect(x, y, w, h * 0.22); c.restore(); if (s && w > 40) txt(s, x + w / 2, y + h / 2 + 2, z, "#fff", 0.2); }
   function a8(t) { // en classe : 10 tient, 3 laisse un reste
     const b = Math.sin(t * 7), X = 180, U = 72, c1 = t - K.dix, c3 = t - K.trois, r = t - K.reste, f = t - K.retard; stage("bg-classe", 1.02 + seg(t, K.pourquoi, K.deux5) * 0.04, 540, 900);
-    if (c1 < 0) { txt("1 km", 345, 640, 92, "#fff", 0.12); txt("3 km", 735, 640, 92, "#fff", 0.12); const k = back(seg(t, K.pourquoi + 0.5, K.pourquoi + 0.8)), q = back(seg(t, K.pourquoi + 1.1, K.pourquoi + 1.4)); if (k > 0) { c.lineCap = c.lineJoin = "round"; for (const [cc, w] of [[INK, 44], [VERT, 24]]) { poly([[345 - 58 * k, 800], [345 - 14 * k, 800 + 46 * k], [345 + 66 * k, 800 - 52 * k]]); line(cc, w); } } cross(735, 800, q * 2, ROUGE, 24); }
+    if (c1 < 0) { txt("1 km", 345, 640, 92, "#fff", 0.12); txt("3 km", 735, 640, 92, "#fff", 0.12); const k = back(seg(t, K.pourquoi + 1.05, K.pourquoi + 1.35)), q = back(seg(t, K.pourquoi + 1.6, K.pourquoi + 1.9)); if (k > 0) { c.lineCap = c.lineJoin = "round"; for (const [cc, w] of [[INK, 44], [VERT, 24]]) { poly([[345 - 58 * k, 800], [345 - 14 * k, 800 + 46 * k], [345 + 66 * k, 800 - 52 * k]]); line(cc, w); } } cross(735, 800, q * 2, ROUGE, 24); }
     else { for (let i = 0; i < 10; i++) { const k = back(seg(c1, 0.1 + i * 0.09, 0.3 + i * 0.09)); if (k > 0) { c.save(); c.translate(X + i * U + U / 2, 600); c.scale(k, k); bloc(-U / 2, -52, U, 104, OK, "1", 44); c.restore(); } }
       if (c1 > 1.2) { const k = back(seg(c1, 1.2, 1.45)); c.lineCap = c.lineJoin = "round"; if (c3 < 0) for (const [cc, w] of [[INK, 40], [VERT, 22]]) { poly([[540 - 58 * k, 790], [540 - 14 * k, 790 + 46 * k], [540 + 66 * k, 790 - 52 * k]]); line(cc, w); } }
       if (c3 > 0) for (let i = 0; i < 3; i++) { const k = back(seg(c3, 0.05 + i * 0.16, 0.3 + i * 0.16)); if (k > 0) { c.save(); c.translate(X + i * 3 * U + 1.5 * U, 760); c.scale(k, k); bloc(-1.5 * U, -52, 3 * U, 104, BLEU, "3", 56); c.restore(); if (f > 0) txt("14:45", X + (i * 3 + 1.5) * U, 862, 44, "#8fd0ff", 0.16); } }
       if (r > 0) { const k = back(seg(r, 0, 0.3)), sh = f > 0 ? Math.sin(t * 40) * 5 * Math.exp(-f * 1.2) : 0; c.save(); c.translate(X + 9.5 * U + sh, 760); c.scale(k * (1 + kick(f, 0.5)), k * (1 + kick(f, 0.5))); bloc(-U / 2, -52, U, 104, ROUGE, f > 0 ? "" : "1", 44); if (f > 0) { c.save(); c.scale(0.8, 0.8); c.translate(0, -6); face("wide", "wavy", [-0.6, 0.3], 9, null); c.restore(); } c.restore(); if (f > 0) { const q = back(seg(f, 0.1, 0.35)); c.save(); c.translate(X + 9.3 * U, 922); c.scale(q, q); txt("5:45", 0, 0, 66, "#ff8a70", 0.18); c.restore(); } } }
-    tinted("#ffb45a", 0.08, () => { man({ bird: 1, who: 2, own: 1.02, seed: 3, x: 790, y: 1690, s: 1.62, sun: AR, eyes: f > 0 ? "wide" : "dot", mouth: f > 0 ? "o" : "smile", look: [-0.6, -0.9], aL: [2.0, 2.6 + b * 0.12], aR: [0.6, 0.6], tilt: -0.05 }); mamie({ x: 300, y: 1680, s: 1.5, sun: AR, eyes: c1 < 0 ? "wide" : f > 0 ? "wide" : "dot", mouth: c1 < 0 ? "wavy" : f > 0 ? "o" : "smile", look: [0.5, -1], aL: [0.7, 0.8], aR: c1 < 0 ? [0.7, 2.6 + b * 0.1] : [0.7, 1.1], tilt: c1 < 0 ? 0.12 : 0 }); });
+    tinted("#ffb45a", 0.08, () => { man({ bird: 1, who: 2, own: 1.02, seed: 3, x: 790, y: 1645, s: 1.62, sun: AR, eyes: f > 0 ? "wide" : "dot", mouth: f > 0 ? "o" : "smile", look: [-0.6, -0.9], aL: [2.0, 2.6 + b * 0.12], aR: [0.6, 0.6], tilt: -0.05 }); mamie({ x: 300, y: 1622, s: 1.5, sun: AR, eyes: c1 < 0 ? "wide" : f > 0 ? "wide" : "dot", mouth: c1 < 0 ? "wavy" : f > 0 ? "o" : "smile", look: [0.5, -1], aL: [0.7, 0.8], aR: c1 < 0 ? [0.7, 2.6 + b * 0.1] : [0.7, 1.1], tilt: c1 < 0 ? 0.12 : 0 }); });
   }
   function a9(t) { // le soir : la dernière question reste ouverte, tout le monde en poulet
     const u = t - K.deux5, g = t - K.toi, b = Math.sin(t * 8), hop = (q) => (g > 0 ? Math.abs(Math.sin(t * 7 + q)) * 34 : 0); stage("bg-soir", 1.03 + seg(t, K.deux5, K.fin) * 0.05, 540, 1100);
     const m = t - K.deux5 - 0.55; carton(540, 520, back(seg(t, K.deux5 + 0.1, K.deux5 + 0.4)) * (1 - out(seg(t, K.toi - 0.15, K.toi))), "2,5 km", "12:30 ?", OK, 640);
     tinted("#ff9a5a", 0.12, () => { const o = { eyes: g > 0 ? "happy" : "dot", mouth: g > 0 ? "grin" : "smile", look: [0.2, -0.9] };
-      if (m < 0) mamie({ x: 320, y: 1650, s: 1.6, sun: AR, eyes: "wide", mouth: "wavy", look: [1, 0] }); else man({ bird: 1, who: 0, own: 1.1, seed: 1, x: 320, y: 1650, s: 1.5, sun: AR, ...o, hop: hop(1), sq: 1 + kick(m, 0.2), aL: [1.2, 1.7 + b * 0.3], aR: g > 0 ? [2.1, 2.6 + b * 0.15] : [1.2, 1.7 + b * 0.3], ...(g > 0 ? {} : { eyes: "wide", mouth: "o", look: [0, 0.5] }) });
+      if (m < 0) mamie({ x: 320, y: 1625, s: 1.6, sun: AR, eyes: "wide", mouth: "wavy", look: [1, 0] }); else man({ bird: 1, who: 0, own: 1.1, seed: 1, x: 320, y: 1605, s: 1.5, sun: AR, ...o, hop: hop(1), sq: 1 + kick(m, 0.2), aL: [1.2, 1.7 + b * 0.3], aR: g > 0 ? [2.1, 2.6 + b * 0.15] : [1.2, 1.7 + b * 0.3], ...(g > 0 ? {} : { eyes: "wide", mouth: "o", look: [0, 0.5] }) });
       man({ bird: 1, who: 2, own: 1.02, seed: 3, x: 760, y: 1660, s: 1.68, sun: AR, ...o, hop: hop(0), aL: g > 0 ? [2.1, 2.6 - b * 0.15] : [0.8, 0.9], aR: [1.0, 1.4 - b * 0.3] }); });
     if (m > 0) { pouf(m, 320, 1400, 1); plumes(20, m, 320, 1330); }
   }
   window.CUES = K;
   window.drawFilm = (t) => {
     T = t; c = main; c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.imageSmoothingQuality = "high"; c.fillStyle = "#0b0a12"; c.fillRect(0, 0, W, H); c.save();
-    const S = [[K.course, a0], [K.pari, a1], [K.verif, a2], [K.sauf, a3], [K.perdu, a4], [K.double, a5], [K.partout, a6], [K.pourquoi, a7], [K.deux5, a8], [K.fin, a9]];
+    const S = [[K.course, a0], [K.pari, a1], [K.verif, a2], [K.sauf, a3], [K.perdu, a4], [K.double + 0.5, a5], [K.partout, a6], [K.pourquoi + 0.7, a7], [K.deux5, a8], [K.fin, a9]];
     (S.find((s) => t < s[0]) || [0, (q) => a0(0)])[1](t); c.restore();
   };
 })();
