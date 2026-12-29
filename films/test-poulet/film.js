@@ -30,7 +30,7 @@ const plans = [
 
 export default {
   exercice: 80, musique: "complot",
-  titre: "Il va devenir un poulet ?! 🐔", description: "Un test fiable à 99 %… et pourtant Léo n'a qu'1 chance sur 6 d'être malade. 1 % de malades, 5 % de fausses alertes : le calcul est à trouver sur ximaths.fr, exercice 80 👇", mots_cles: "#maths #probabilités #prepa #apprendresurtiktok",
+  titre: "Il va devenir un poulet ?! 🐔", description: "Un test qui repère 99 % des malades… et pourtant Léo n'a qu'1 chance sur 6 d'être malade. 1 % de malades, 5 % de fausses alertes : le calcul est à trouver sur ximaths.fr, exercice 80 👇", mots_cles: "#maths #probabilités #prepa #apprendresurtiktok",
   calcul: "Bayes : 0,99 × 0,01 / (0,99 × 0,01 + 0,05 × 0,99) = 1/6 exactement. Sur 1000 personnes : 9,9 vrais positifs (environ 10) et 49,5 fausses alertes (environ 50).",
   plans,
 };
