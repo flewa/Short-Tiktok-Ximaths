@@ -25,3 +25,14 @@ export function clarte(film, cales) {
   }
   return { mots: n, erreurs: E, alertes: A };
 }
+
+// Deux textes par vidéo. Mots-clés communs dans `mots_cles` ; chaque réseau ajoute le sien. `youtube: { titre, description, mots_cles }` remplace ce qu'il faut dire autrement en Short.
+const PROPRES = /\s*#(apprendresurtiktok|shorts)\b/gi;
+export function publications(film, musique) {
+  const credit = `♫ ${musique.titre}, Kevin MacLeod (incompetech.com), CC BY 4.0`, y = film.youtube ?? {}, cles = (s, propre) => `${s.replace(PROPRES, "").trim()} ${propre}`;
+  const titre = y.titre ?? `${film.titre} #maths`; if ([...titre].length > 100) throw new Error(`titre YouTube de ${[...titre].length} caractères : 100 au maximum`);
+  return {
+    tiktok: { titre: film.titre, texte: `${film.titre}\n\n${film.description}\n${cles(film.mots_cles, "#apprendresurtiktok")}\n\n${credit}` },
+    youtube: { titre, texte: `${y.description ?? film.description}\n${cles(y.mots_cles ?? film.mots_cles, "#shorts")}\n\n${credit}` },
+  };
+}

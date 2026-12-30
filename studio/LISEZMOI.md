@@ -10,7 +10,7 @@ Chaque vidéo est un script `films/<nom>/film.js`. Décors, personnages, musique
 4. `node studio/studio.mjs photos <nom>` : planche d'images en quelques secondes, à regarder avant de produire.
 5. `node studio/studio.mjs produire tous` : cale la voix, mixe, dessine et vérifie, en parallèle.
 
-Résultat dans `films/<nom>/sortie/` : `<nom>.mp4`, `planche.jpg` (à relire), `publication.txt` (titre, description, crédit musique à coller dans TikTok).
+Résultat dans `films/<nom>/sortie/` : `<nom>.mp4`, `planche.jpg` (à relire), et deux textes prêts à publier, crédit musique compris : `publication-tiktok.txt` et `publication-youtube.txt` (titre du Short sur la première ligne).
 Mesuré sur 4 cœurs, pour 35 s de vidéo : 22 s pour une, 5 min pour dix.
 
 Première fois sur une machine : `npm install` dans `studio/`, puis une transcription pour installer l'outil de calage : `npx hyperframes transcribe voix.mp3 --engine whisper --model base --language fr`.
@@ -48,4 +48,11 @@ Accessoires prêts à l'emploi dans `dessin(o, t)` : `studio/accessoires.js` (pa
 `appel` : repère où s'affiche « Trouve la solution… ximaths.fr » (par défaut `@appel`).
 
 ## Musique
-Morceaux de Kevin MacLeod, liste dans `musiques/musiques.json`. Licence CC BY 4.0 : **le crédit est obligatoire dans la description**, il est déjà dans `publication.txt`.
+Morceaux de Kevin MacLeod, liste dans `musiques/musiques.json`. Licence CC BY 4.0 : **le crédit est obligatoire dans la description**, il est déjà dans les deux textes de publication.
+
+## Publier
+Chaque vidéo sort sur TikTok **et** en Short sur YouTube, avec deux textes différents : dans Metricool, créer une publication par réseau, jamais une seule pour les deux.
+- `mots_cles` ne contient que les mots-clés communs : `#apprendresurtiktok` et `#shorts` s'ajoutent tout seuls au bon texte.
+- `youtube: { titre, description, mots_cles }` (facultatif) remplace le titre ou la description du Short. Sans lui, le titre est celui de TikTok suivi de `#maths`.
+- `node studio/studio.mjs publications <nom>` réécrit les deux textes sans refaire la vidéo.
+- TikTok : public, étiquette IA cochée. YouTube : Short public, catégorie Éducation, pas conçu pour les enfants.

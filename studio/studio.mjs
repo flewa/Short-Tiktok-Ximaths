@@ -1,8 +1,12 @@
 #!/usr/bin/env node
-// Studio Ximaths. node studio/studio.mjs textes|scripts|voix|produire|photos <film…>   (« tous » = tous les films)
-import fs from "fs"; import os from "os"; import path from "path"; import { sh, parLot } from "./outils.mjs"; import { aDire, clarte } from "./texte.mjs"; import { ecoute, cale, pret } from "./calage.mjs";
+// Studio Ximaths. node studio/studio.mjs textes|scripts|voix|photos|produire|publications <film…>   (« tous » = tous les films)
+import fs from "fs"; import os from "os"; import path from "path"; import { sh, parLot } from "./outils.mjs"; import { aDire, clarte, publications } from "./texte.mjs"; import { ecoute, cale, pret } from "./calage.mjs";
 const ICI = import.meta.dirname, FILMS = path.join(ICI, "../films"), CPU = os.cpus().length, [cmd, ...args] = process.argv.slice(2), MUS = JSON.parse(fs.readFileSync(ICI + "/musiques/musiques.json"));
 const noms = () => (args[0] === "tous" || !args.length ? fs.readdirSync(FILMS).filter((n) => fs.existsSync(`${FILMS}/${n}/film.js`)) : args.filter((n) => !n.includes("=") && !/^[\d.,]+$/.test(n))), D = (n) => `${FILMS}/${n}`, lit = async (n) => (await import(D(n) + "/film.js")).default;
+const ecritPublications = (n, film) => { // un fichier par réseau : titre, ligne vide, texte à publier
+  const s = D(n) + "/sortie", P = publications(film, MUS[film.musique]); fs.mkdirSync(s, { recursive: true }); fs.rmSync(s + "/publication.txt", { force: true });
+  fs.writeFileSync(s + "/publication-tiktok.txt", P.tiktok.texte + "\n"); fs.writeFileSync(s + "/publication-youtube.txt", `${P.youtube.titre}\n\n${P.youtube.texte}\n`);
+};
 const LUFS = async (f) => { const s = await sh("ffmpeg", ["-hide_banner", "-i", f, "-af", "ebur128=peak=true", "-f", "null", "-"], { err: 1 }), q = s.slice(s.lastIndexOf("Summary")); return [+q.match(/I:\s+(-?[\d.]+)/)[1], +q.match(/Peak:\s+(-?[\d.]+)/)[1]]; };
 async function prepare(n, fils) {
   const film = await lit(n); if (film.etat === "script") throw new Error(`${n} : script pas encore mis en scène`); const v = await ecoute(D(n), aDire(film).replace(/\[[^\]]*\]\s*/g, ""), fils), K = cale(film, v); fs.mkdirSync(D(n) + "/sortie", { recursive: true }); fs.writeFileSync(D(n) + "/sortie/cales.json", JSON.stringify(K));
@@ -20,6 +24,7 @@ else if (cmd === "scripts") { // document à relire avant production, tiré des 
   const net = (x) => x.replace(/@[\w-]+\s*/g, "").replace(/[|~]/g, " ").replace(/\*/g, "").replace(/\s+/g, " ").trim(), O = []; let k = 0;
   for (const n of noms()) { const f = await lit(n); if (f.etat !== "script") continue; const c = clarte(f); O.push(`## ${++k}. ${f.titre}`, `Exercice ${f.exercice} · environ ${Math.round(c.mots * 0.37 + 1.6)} s · musique : ${MUS[f.musique].titre}`, "| | Voix | Image |\n|---|---|---|\n" + f.plans.map((p, i) => `| ${i + 1} | ${net(p.dit)} | ${p.image} |`).join("\n"), `**Chiffres :** ${f.calcul}`, `**Description :** ${f.description} ${f.mots_cles}`); }
   fs.writeFileSync(FILMS + "/SCRIPTS.md", `# ${k} scripts à valider\n\n${O.join("\n\n")}\n`); console.log(`${k} scripts dans films/SCRIPTS.md`); }
+else if (cmd === "publications") { for (const n of noms()) { ecritPublications(n, await lit(n)); console.log(n, "textes TikTok et YouTube écrits"); } }
 else if (cmd === "voix") { await parLot(args.map((s) => async () => { const i = s.indexOf("="), n = s.slice(0, i); await sh("curl", ["-fsS", "-m", "90", "-o", D(n) + "/voix.mp3", s.slice(i + 1)]); console.log(n, "voix reçue"); }), 10); }
 else if (cmd === "photos") { // écoute une voix à la fois (tous les cœurs), puis dessine en parallèle
   const L = noms(), P = []; for (const n of L) try { P.push({ n, ...(await prepare(n, CPU)) }); } catch (e) { console.error("ECHEC", e.message); process.exitCode = 1; }
@@ -35,6 +40,6 @@ else if (cmd === "produire") {
     if (p.ko) throw new Error(p.ko); const s = D(p.n) + "/sortie", l = s + "/liste.txt", o = `${s}/${p.n}.mp4`; fs.writeFileSync(l, p.seg.map((q) => `file '${q}'`).join("\n"));
     await sh("ffmpeg", ["-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", l, "-i", p.audio, "-map", "0:v", "-map", "1:a", "-c", "copy", "-movflags", "+faststart", o]); [l, ...p.seg].forEach((q) => fs.rmSync(q));
     const [im, [i, pk]] = await Promise.all([sh("ffprobe", ["-v", "error", "-count_packets", "-select_streams", "v", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", o]), LUFS(o), sh("ffmpeg", ["-v", "error", "-y", "-i", o, "-vf", "fps=1,scale=216:-1,tile=10x4", "-frames:v", "1", s + "/planche.jpg"])]); if (parseInt(im) !== p.N) throw new Error(`${im} images au lieu de ${p.N}`);
-    const m = MUS[p.film.musique]; fs.writeFileSync(`${s}/publication.txt`, `${p.film.titre}\n\n${p.film.description}\n${p.film.mots_cles}\n\n♫ ${m.titre}, Kevin MacLeod (incompetech.com), CC BY 4.0\n`); console.log(`OK ${p.n} : ${p.K.fin.toFixed(1)} s, ${(fs.statSync(o).size / 1e6).toFixed(1)} Mo, ${i} LUFS, crête ${pk} dB, accroche ${(p.K.plans[1] ?? 0).toFixed(1)} s`);
+    ecritPublications(p.n, p.film); console.log(`OK ${p.n} : ${p.K.fin.toFixed(1)} s, ${(fs.statSync(o).size / 1e6).toFixed(1)} Mo, ${i} LUFS, crête ${pk} dB, accroche ${(p.K.plans[1] ?? 0).toFixed(1)} s`);
   } catch (e) { rate++; console.error("ECHEC", p.n, e.message); } }), CPU); console.log(`${L.length - rate}/${L.length} vidéos en ${tps()}`); process.exit(rate ? 1 : 0);
-} else console.log("commandes : textes | scripts | voix nom=url… | photos nom [instants] | produire noms… (ou tous)");
+} else console.log("commandes : textes | scripts | voix nom=url… | photos nom [instants] | produire noms… | publications noms… (ou tous)");
