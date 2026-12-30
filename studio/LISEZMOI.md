@@ -56,3 +56,4 @@ Chaque vidéo sort sur TikTok **et** en Short sur YouTube, avec deux textes diff
 - `youtube: { titre, description, mots_cles }` (facultatif) remplace le titre ou la description du Short. Sans lui, le titre est celui de TikTok suivi de `#maths`.
 - `node studio/studio.mjs publications <nom>` réécrit les deux textes sans refaire la vidéo.
 - TikTok : public, étiquette IA cochée. YouTube : Short public, catégorie Éducation, pas conçu pour les enfants.
+- Limite gratuite de Metricool : 20 publications par mois civil, comptées **par réseau**. Une vidéo sur TikTok et YouTube en prend deux, donc dix vidéos par mois au maximum.
