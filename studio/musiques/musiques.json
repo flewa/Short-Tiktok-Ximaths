@@ -34,5 +34,9 @@
  "givre": {
   "titre": "Frost Waltz",
   "ambiance": "valse d'hiver, mélancolique et un peu féerique"
+ },
+ "cavale": {
+  "titre": "Movement Proposition",
+  "ambiance": "tension, pulsation continue"
  }
 }

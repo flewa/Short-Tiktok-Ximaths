@@ -11,7 +11,7 @@ export function groupes(film) {
 export const aDire = (film) => film.plans.map((p) => { const t = groupes({ plans: [p] }).map((g) => g.dit).join(" "); return t && (p.ton ? `[${p.ton}] ` : "") + (p.voix || t).replace(/’/g, "'"); }).filter(Boolean).join(" ");
 const FLOUS = ["espérance", "variance", "dérangement", "bijection", "asymptot", "équiprobable", "borne", "corollaire", "intégrale", "dérivée", "convergence", "conditionnelle"];
 export function clarte(film, cales) {
-  const E = [], A = [], nu = groupes(film).map((g) => g.dit).join(" "), ph = nu.split(/(?<=[.!?…])\s+/).filter((s) => /\p{L}/u.test(s)), mots = (s) => s.split(/\s+/).filter((q) => /[\p{L}\p{N}]/u.test(q)).length, n = mots(nu), H = film.style === "histoire", MAXI = H ? { mots: 205, vise: 195, duree: 66, nombres: 10, phrase: 20 } : { mots: 95, vise: 85, duree: 38, nombres: 7, phrase: 16 };
+  const E = [], A = [], nu = groupes(film).map((g) => g.dit).join(" "), ph = nu.split(/(?<=[.!?…])\s+/).filter((s) => /\p{L}/u.test(s)), mots = (s) => s.split(/\s+/).filter((q) => /[\p{L}\p{N}]/u.test(q)).length, n = mots(nu), H = ["histoire", "relief"].includes(film.style), MAXI = H ? { mots: 205, vise: 195, duree: 66, nombres: 10, phrase: 20 } : { mots: 95, vise: 85, duree: 38, nombres: 7, phrase: 16 };
   if (n > MAXI.mots) E.push(`${n} mots : trop long, vise ${MAXI.vise}`); else if (n > MAXI.vise) A.push(`${n} mots : un peu long, vise ${MAXI.vise}`);
   if (mots(ph[0]) > 13) E.push(`accroche de ${mots(ph[0])} mots : 13 au maximum`);
   if (/^(si|quand|lorsque|imagine|dans|bonjour|salut)\b/i.test(ph[0])) E.push(`l'accroche commence par « ${ph[0].split(" ")[0]} » : dis d'abord ce qui se passe`);
@@ -28,8 +28,8 @@ export function clarte(film, cales) {
 
 // Deux textes par vidéo. Mots-clés communs dans `mots_cles` ; chaque réseau ajoute le sien. `youtube: { titre, description, mots_cles }` remplace ce qu'il faut dire autrement en Short.
 const PROPRES = /\s*#(apprendresurtiktok|shorts)\b/gi;
-export function publications(film, musique) {
-  const credit = `♫ ${musique.titre}, Kevin MacLeod (incompetech.com), CC BY 4.0`, y = film.youtube ?? {}, cles = (s, propre) => `${s.replace(PROPRES, "").trim()} ${propre}`;
+export function publications(film, ...musiques) {
+  const credit = `♫ ${musiques.filter(Boolean).map((q) => q.titre).join(" et ")}, Kevin MacLeod (incompetech.com), CC BY 4.0`, y = film.youtube ?? {}, cles = (s, propre) => `${s.replace(PROPRES, "").trim()} ${propre}`;
   const titre = y.titre ?? `${film.titre} #maths`; if ([...titre].length > 100) throw new Error(`titre YouTube de ${[...titre].length} caractères : 100 au maximum`);
   return {
     tiktok: { titre: film.titre, texte: `${film.titre}\n\n${film.description}\n${cles(film.mots_cles, "#apprendresurtiktok")}\n\n${credit}` },
