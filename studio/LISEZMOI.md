@@ -57,13 +57,15 @@ Dessin à plat, rapide à produire. Mettre `style: "histoire"` ; le dessin vient
 - Chaque fait doit avoir une source, notée en tête du film.
 
 ## Style « relief » : vraies histoires en 3D (Blender)
+**Lire `METHODE.md` avant de commencer** : étapes, défauts à éviter, calcul rapide.
+- Déjà prêts : plans calculés dans `relief/reserve/` (aperçu `catalogue.jpg`), décors dans `relief/decors.py`, personnages dans `histoire.js`.
 Modèle : `films/abel/`. C'est le style à prendre pour les histoires de mathématiciens. Mêmes règles de récit et mêmes limites que « histoire », mais les personnages dessinés jouent dans des décors 3D éclairés, avec une caméra qui bouge vraiment.
 - `film.js` : texte, repères, et les dessins animés. `acteurs: { abel: (o, t) => ({ yeux, bouche, mains… }) }` pour les personnages, `ecrans` pour ce qui s'écrit (tableau, lettre, téléphone).
 - `scenes.py` : une fonction `pN(S)` par plan construit le décor avec `studio/relief/relief.py` (`mur`, `table`, `pile`, `sapin`, `texte`, `acteur`…) et renvoie `anime(t, u)`, qui place les objets et la caméra (`S.cam`, `S.secoue`). `SANS` liste les plans sans 3D.
 - Effets du montage, dans `film.js` : `vitesse` (lignes de vitesse), `eclairs`, `reprises` (images déjà vues en rafale), `calme: true` (pas de passage rapide), `sansTexte`, `sons` (bruitages de `studio/sons/`), `musiqueApres` (morceau après le silence).
 - Rythme : changer d'angle ou d'échelle toutes les 1 à 1,5 s, sur un mot fort. Le bas de l'image, sous 1 300 pixels, reste libre pour le sous-titre.
 - **Essai avant le calcul final**, une image sur trois en petite taille : `IM=essai python studio/relief/relief.py films/<nom> 0,3,6… 22`, puis `IM=essai node studio/relief/montage.mjs films/<nom> 1.2,1.4 photo planche.jpg`.
-- `produire <nom>` enchaîne tout. Compter environ une heure sur 4 cœurs pour une minute de film. `plans=3,11` ne recalcule que ces plans, `garde=1` reprend un calcul interrompu. Blender (430 Mo) s'installe seul la première fois.
+- `produire <nom>` enchaîne tout. Durée de calcul et façons de la réduire : `METHODE.md`. `plans=3,11` ne recalcule que ces plans, `garde=1` reprend un calcul interrompu. Blender (430 Mo) s'installe seul la première fois.
 
 ## Musique
 Morceaux de Kevin MacLeod, liste dans `musiques/musiques.json`. Licence CC BY 4.0 : **le crédit est obligatoire dans la description**, il est déjà dans les deux textes de publication.

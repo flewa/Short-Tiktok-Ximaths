@@ -12,7 +12,12 @@ async function plan(ctx, i, f) {
   const p = film.plans[i], t = f / FPS, u = t - P[i]; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
   if (p.dessin) { m.sur(ctx, t, (o) => p.dessin(o, t, u)); return; }
   if (p.reprises) { const n = p.reprises.length, d = (P[i + 1] - P[i]) / n, k = Math.min(n - 1, Math.floor(u / d)), v = u - k * d, [j, r] = p.reprises[k], g = Math.round(lerp(premier(j), dernier(j), r)), z = 1.05 + 0.16 * sort(v / d), s = (k % 2 ? -1 : 1) * 0.03; ctx.fillStyle = "#120718"; ctx.fillRect(0, 0, W, H); ctx.translate(W / 2, H * 0.44); ctx.rotate(s); ctx.scale(z, z); ctx.drawImage(await image(g), -W / 2, -H * 0.44, W, H); ctx.setTransform(1, 0, 0, 1, 0, 0); return; }
+  if (p.emprunte) { const R = await reserve(p.emprunte), d = P[i + 1] - P[i], k = Math.min(R.length - 1, Math.floor((u / d) * R.length)); if (!garde.has(R[k])) garde.set(R[k], await loadImage(R[k])); ctx.drawImage(garde.get(R[k]), 0, 0, W, H); return; } // plan déjà calculé, étiré à la durée voulue
   ctx.drawImage(await image(f), 0, 0, W, H);
+}
+async function reserve(nom) { // déplie une seule fois le plan rangé dans studio/relief/reserve/
+  const d = `${dir}/sortie/relief/reserve/${nom}`; if (!fs.existsSync(d)) { const src = `${ICI}/reserve/${nom}.mp4`; if (!fs.existsSync(src)) throw new Error(`plan de réserve inconnu : ${nom}`); const t = `${d}.${process.pid}`; fs.mkdirSync(t, { recursive: true }); await once(spawn("ffmpeg", ["-v", "error", "-y", "-i", src, "-q:v", "2", t + "/%04d.jpg"], { stdio: "inherit" }), "close"); try { fs.renameSync(t, d); } catch { fs.rmSync(t, { recursive: true }); } }
+  return fs.readdirSync(d).sort().map((f) => `${d}/${f}`);
 }
 // ---------- passages : le premier quart de seconde du plan suivant et les dernières images du précédent filent dans la même direction ----------
 const TR = 4, dirs = [[1, 0], [0, 1], "zoom", [-1, 0], [0, -1], "zoom"], voie = (i) => film.plans[i].passage ?? dirs[i % dirs.length];
@@ -40,6 +45,6 @@ async function dessine(f) {
   sousTitre(t, i);
 }
 if (b === "photo") { const ts = a.split(",").map(Number), w = 270, h = 480, n = Math.min(ts.length, 9), Q = createCanvas(n * w, Math.ceil(ts.length / n) * h), q = Q.getContext("2d"); for (let i = 0; i < ts.length; i++) { await dessine(Math.round(ts[i] * FPS)); q.drawImage(canvas, (i % n) * w, Math.floor(i / n) * h, w - 3, h - 3); } fs.writeFileSync(out, Q.toBuffer("image/jpeg", 90)); process.exit(0); }
-const ff = spawn("ffmpeg", ["-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", "1080x1920", "-r", "30", "-i", "-", "-vf", "unsharp=5:5:0.45,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-maxrate", "14M", "-bufsize", "28M", "-threads", "1", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-video_track_timescale", "15360", out], { stdio: ["pipe", "inherit", "inherit"] }), fini = once(ff, "close");
+const ff = spawn("ffmpeg", ["-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", "1080x1920", "-r", "30", "-i", "-", "-vf", "hqdn3d=1.5:1.5:2:2,unsharp=5:5:0.45,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-maxrate", "7M", "-bufsize", "14M", "-threads", "1", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-video_track_timescale", "15360", out], { stdio: ["pipe", "inherit", "inherit"] }), fini = once(ff, "close");
 for (let f = +a; f < +b; f++) { await dessine(f); if (!ff.stdin.write(Buffer.from(canvas.data()))) await once(ff.stdin, "drain"); }
 ff.stdin.end(); process.exit((await fini)[0]);

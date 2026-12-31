@@ -21,7 +21,7 @@ class Scene:
     def __init__(S, dossier, i, info):
         S.D, S.i, S.info, S.K = dossier + "/sortie/relief", i, info, info["cues"]; S.a = info["plans"][i]; S.b = (info["plans"] + [info["fin"]])[i + 1]; S.mats = {}; S.imgs = {}; S.seqs = []; S.plaques = []; S.fov = 50
         bpy.ops.wm.read_factory_settings(use_empty=True); s = S.s = bpy.context.scene; r = s.render; r.engine = "CYCLES"; r.resolution_x, r.resolution_y, r.resolution_percentage = 1080, 1920, 100; r.use_persistent_data = True; r.threads_mode = "FIXED"; r.threads = 1
-        s.view_settings.view_transform = "Standard"; s.render.image_settings.file_format = "JPEG"; s.render.image_settings.quality = 94; c = s.cycles; c.samples = 4; c.use_adaptive_sampling = False; c.use_denoising = False; c.max_bounces = 0; c.light_sampling_threshold = 0; c.use_light_tree = False; c.transparent_max_bounces = 24; c.caustics_reflective = c.caustics_refractive = False; c.pixel_filter_type = "BLACKMAN_HARRIS"; c.filter_width = 1.3
+        s.view_settings.view_transform = "Standard"; s.render.image_settings.file_format = "JPEG"; s.render.image_settings.quality = 94; c = s.cycles; c.samples = int(os.environ.get("ECH", 2)); c.use_adaptive_sampling = False; c.use_denoising = False; c.max_bounces = 0; c.light_sampling_threshold = 0; c.use_light_tree = False; c.transparent_max_bounces = 24; c.caustics_reflective = c.caustics_refractive = False; c.pixel_filter_type = "BLACKMAN_HARRIS"; c.filter_width = 1.3
         w = bpy.data.worlds.new("w"); s.world = w; w.use_nodes = True; w.node_tree.nodes["Background"].inputs[0].default_value = (*lin("#1c0e2c"), 1); S.monde = w.node_tree.nodes["Background"]
         cam = bpy.data.cameras.new("c"); cam.sensor_fit = "VERTICAL"; cam.clip_start = .02; cam.clip_end = 200; S.co = bpy.data.objects.new("cam", cam); s.collection.objects.link(S.co); s.camera = S.co
         S.lum = bpy.data.lights.new("l", "SUN"); S.lum.angle = 0; S.lo = bpy.data.objects.new("l", S.lum); s.collection.objects.link(S.lo); g = S.grp = bpy.data.node_groups.new("ambiance", "ShaderNodeTree"); g.interface.new_socket("A", in_out="OUTPUT", socket_type="NodeSocketColor"); g.interface.new_socket("F", in_out="OUTPUT", socket_type="NodeSocketColor"); g.interface.new_socket("P", in_out="OUTPUT", socket_type="NodeSocketColor"); g.interface.new_socket("M", in_out="OUTPUT", socket_type="NodeSocketFloat"); go = g.nodes.new("NodeGroupOutput")
@@ -200,7 +200,7 @@ class Acteur:
 def principal():
     dossier, quoi = sys.argv[1], sys.argv[2]; info = json.load(open(dossier + "/sortie/relief/info.json")); sys.path.insert(0, dossier); sys.path.insert(0, ICI); sys.modules["relief"] = sys.modules["__main__"]; import scenes
     L = []; 
-    for q in quoi.split(","): a, _, b = q.partition("-"); L += range(int(a), int(b or a) + 1)
+    for q in quoi.split(","): q, _, pas = q.partition("/"); a, _, b = q.partition("-"); L += range(int(a), int(b or a) + 1, int(pas or 1))
     pct = int(sys.argv[3]) if len(sys.argv) > 3 else 80; S = None; im = f"{dossier}/sortie/relief/{os.environ.get('IM', 'im')}"; os.makedirs(im, exist_ok=True); reprise = "reprise" in sys.argv; saute = getattr(scenes, "SANS", ())
     for f in L:
         t = f / 30; i = max(k for k, a in enumerate(info["plans"]) if t >= a - 1e-6)

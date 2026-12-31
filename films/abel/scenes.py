@@ -1,24 +1,11 @@
 # Décors 3D de la vidéo sur Abel. pN construit le plan N de film.js et renvoie anime(t, u) : t = temps du film, u = temps depuis le début du plan.
 from relief import *
+from decors import *
 SANS = (16, 19)  # 16 reprend des images déjà calculées, 19 est le carton de fin
-
-def piece(S, mur="mur_vert", sol="bois_roux", **q): S.mur(mur, **q); S.parquet(sol)
-def lettre(S, w=.62): return S.objet(S.forme([(-w / 2, -.012, -w * .33), (w / 2, -.012, -w * .33), (w / 2, -.012, w * .33), (-w / 2, -.012, w * .33), (-w / 2, .012, -w * .33), (w / 2, .012, -w * .33), (w / 2, .012, w * .33), (-w / 2, .012, w * .33)], [(0, 1, 2, 3), (5, 4, 7, 6), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)], [S.mat("#ffffff", "tex/lettre.png"), S.mat("#ffffff", "tex/lettre_dos.png"), S.mat("#efdfb4")], [0, 1, 2, 2, 2, 2], [[(0, 0), (1, 0), (1, 1), (0, 1)]] * 6, .012))
-def volee(S, n, g=1, w=.42): return [S.objet(S.feuille(i % 7, w, w * 1.33)) for i in range(n)]
 
 # ------------------------------------------------ 0. la chambre
 def p0(S):
-    S.lumiere(amb="#5a4ea8", ambf=.62); S.bougie((1.25, .2, 1.55), .95); piece(S, "mur_nuit", "bois_sombre"); S.tableau("fenetre_nuit", 1.15, 1.56, -1.35, 1.93, 2.15); S.tableau("tableau_mer", .8, .66, 1.45, 1.93, 2.35)
-    S.objet(S.decoupe([(-1.02, 0), (1.02, 0), (1.02, 1.75), (.7, 2.05), (.3, 2.2), (-.3, 2.2), (-.7, 2.05), (-1.02, 1.75)], .12, "#8a4a20", "#5b2a10"), (0, 1.15, 0)); S.objet(S.decoupe([(-.8, 1.0), (.8, 1.0), (.8, 1.65), (.55, 1.88), (-.55, 1.88), (-.8, 1.65)], .04, "#a55e2c"), (0, 1.07, 0))
-    S.objet(S.boite((1.9, 2.5, .5), "#7a3a1c"), (0, -.15, 0)); S.objet(S.boite((1.8, 2.3, .16), "#f0ecff"), (0, -.1, .5)); S.objet(S.decoupe([(-.72, 0), (.72, 0), (.8, .2), (.76, .75), (.6, .86), (-.6, .86), (-.76, .75), (-.8, .2)], .16, "#f0ecff", "#cfc8f0"), (0, 1.0, .72))
-    n = 9; P, F, U = [], [], []
-    for j in range(n + 1): 
-        y = lerp(.52, -1.45, j / n)
-        for i in range(n + 1): x = lerp(-1.02, 1.02, i / n); e = abs(x) > .95; P.append((x, y, .2 if e else .88 + .05 * math.sin(i * 1.9 + j * .7) - .015 * j))
-    for j in range(n):
-        for i in range(n): a = j * (n + 1) + i; F.append((a + n + 1, a + n + 2, a + 1, a)); U.append([(i / n, j / n), ((i + 1) / n, j / n), ((i + 1) / n, (j + 1) / n), (i / n, (j + 1) / n)])
-    S.objet(S.forme(P, F, [S.mat("#ffffff", "tex/couverture.png")], None, U, .012, lisse=True)); S.objet(S.boite((2.02, .26, .06), "#f4f0ff"), (0, .5, .9))
-    S.objet(S.boite((.62, .55, .95), tex="tex/bois_roux.png", rep=1.4), (1.42, .45, 0)); fl = S.chandelle(1.42, .4, .95); S.pile(1.22, .5, .95, 2, 4, .34); h = S.carte(2.2, 2.2, "tex/mousse.png", (1.42, .36, 1.42), seul=True, col="#ff9a3a", opac=.35)
+    fl, h = chambre(S)
     a = S.acteur("abel", (0, .6, 1.62)); L = lettre(S, .7); hl = S.carte(1.7, 1.7, "tex/mousse.png", (0, 0, -9), seul=True, col="#ffdf9a", opac=.13); po = S.flocons(26, ((-1.8, 1.8), (.95, 1.8), (.8, 3.2)), .07, "#ffe2a0", .012)
     def anime(t, u):
         K = S.K; po(t); fl.scale = (1, 1, 1 + .1 * math.sin(t * 13)); h.scale = (1 + .05 * math.sin(t * 9),) * 3
@@ -32,16 +19,8 @@ def p0(S):
     return anime
 
 # ------------------------------------------------ 1. le village
-def maison(S, x, y, w, h, tex, rz=0, g=1):
-    p = S.objet(None, (x, y, 0), (0, 0, rz)); L = [S.objet(S.boite((w, 1.4, h), "#7a2420", face=f"tex/{tex}.png", trait=.022))]
-    for s, col, e, dz in ((1, "#4a2a5c", 0, 0), (1.0, "#f6f5ff", 1, .06)): L.append(S.objet(S.decoupe([(-w / 2 - .18, 0), (-w / 2 - .02, -.04 if not e else .02), (0, .78), (w / 2 + .02, -.04 if not e else .02), (w / 2 + .18, 0), (.08, 1.0), (-.08, 1.0)], 1.65, col), (0, 0, h + dz)))
-    L.append(S.objet(S.decoupe([(-w / 2, 0), (w / 2, 0), (0, .8)], 1.38, "#8a2a24" if "rouge" in tex else "#b8781c"), (0, 0, h))); L.append(S.objet(S.boite((.26, .26, .6), "#8d6a7a"), (w * .25, .2, h + .5))); L.append(S.objet(S.boite((.32, .32, .1), "#ffffff"), (w * .25, .2, h + 1.1)))
-    for o in L: o.parent = p
 def p1(S):
-    S.lumiere((-.7, .55, -.75), .62, "#fff2d8", "#8f9ae0", .66); S.brume("#cfe4f5", 9, 26, .75); S.ciel("jour", 60, 34, 34, -4); S.objet(S.plaque(26, 11, "tex/monts.png", alpha=True), (0, 24, 4.2)); S.objet(S.sol(60, 60, None, "#f2f3ff"))
-    for x, y, w, h, tx, rz in ((-3.4, 4.2, 2.6, 1.9, "bardage_rouge", .35), (-.6, 6.2, 2.2, 1.6, "bardage_ocre", .05), (2.5, 4.6, 2.6, 2.0, "bardage_rouge", -.3), (5.4, 7.5, 2.4, 1.8, "bardage_vert", -.2), (-6.2, 8, 2.4, 1.8, "bardage_vert", .2)): maison(S, x, y, w, h, tx, rz)
-    for x, y, h in ((-1.9, 7.6, 2.6), (1.0, 8.4, 3), (4.3, 3.2, 2.2), (-5, 3.6, 2.3), (.3, 10, 3.2)): S.sapin(x, y, h)
-    for i in range(7): S.objet(S.boule(.5 + .5 * hz(i), "#fbfbff", 14, .02), ((hz(i + 3) - .5) * 9, 2.6 + 2 * hz(i + 8), -.32), ech=(1.6, 1, .6))
+    village(S)
     A, C = S.acteur("abel", (-.42, 0, 1.75)), S.acteur("christine", (.62, .06, 1.6), .93); nei = S.flocons(150, ((-5, 5), (-2.5, 9), (0, 5)), .6)
     co = [(0, -.52), (-.62, .08), (-.64, .34), (-.46, .52), (-.2, .5), (0, .28)]; D = [(-x, z) for x, z in co[::-1][1:-1]]; g = S.objet(S.decoupe(co + [(-.07, .1), (.07, -.05), (-.06, -.2)], .16, "#e23b32", "#a81f2a", .02)); d = S.objet(S.decoupe([(0, .28)] + D + [(0, -.52), (-.06, -.2), (.07, -.05), (-.07, .1)], .16, "#e23b32", "#a81f2a", .02))
     E = S.objet(S.decoupe(co + D, .17, "#e23b32", "#a81f2a", .02)); mo = [S.objet(S.tour([(.085, 0), (.085, .025)], "#ffcf4a", 12, .009, .006)) for _ in range(5)]
@@ -54,7 +33,7 @@ def p1(S):
         E.location = (.1, 0, 2.62); E.rotation_euler.y = .08 * math.sin(t * 6); E.scale = ((.68 * b if t < K["fauche"] + .25 else 0) + .0001,) * 3
         if t < K["sans"] - .03: g.location = d.location = (0, 0, -9)
         for i, o in enumerate(mo): f = t - K["fauche"] - i * .05; o.location = (-.42 + (-1 if i % 2 else 1) * (.5 + .25 * f), -.1 - .3 * f, max(.03, 1.0 + 1.2 * f - 4.2 * f * f)) if f > 0 else (0, 0, -5); o.rotation_euler = (f * 11, f * 7, 0)
-        if K["age"] < t < K["fiance"] - .1: q = t - K["age"]; S.cam((.95 - .9 * q, -1.55, 1.95), (.02, 0, 1.62), .1 - .1 * q)
+        if K["age"] < t < K["fiance"] - .1: q = t - K["age"]; S.cam((.42 - .5 * q, -1.6, 1.95), (.02, 0, 1.62), .1 - .1 * q)
         elif t < K["fiance"] - .1: S.cam(mix((-.7, -1.7, .35), (.4, -2.9, 1.0), k), mix((0, 0, 1.2), (0, 0, 1.42), k), -.14 * (1 - k) + .04)
         elif t < K["fauche"] - .04: S.cam(mix((.9, -2.9, 1.2), (.35, -3.5, 1.35), sort(v / .5)), (.1, 0, 1.55), .03)
         elif t < K["sans"] - .03: f = t - K["fauche"]; S.cam(mix((-.5, -2.6, 1.3), (-.46, -1.9, 1.35), sort(f / .25)), (-.42, 0, 1.15), .05); S.secoue(.1 * abs(choc(t, K["fauche"], .25)))
@@ -62,8 +41,6 @@ def p1(S):
     return anime
 
 # ------------------------------------------------ 2. la nuit, à la chandelle
-def bureau_abel(S):
-    piece(S, "mur_violet", "bois_sombre"); S.tableau("fenetre_nuit", 1.1, 1.5, -1.45, 1.93, 2.2); S.etagere(1.35, 1.8, 2.0, 8, 3); S.etagere(1.35, 1.8, 2.75, 7, 9); S.table(3.0, 1.0, .78, 0); S.pile(-1.12, .1, .78, 7, 2, .5); S.pile(1.28, .22, .78, 4, 8, .42); S.encrier(.62, -.12, .78); return S.chandelle(.98, -.05, .78, .36)
 def p2(S):
     S.lumiere(amb="#5a4ea8", ambf=.6); S.bougie((.98, -.35, 1.75), .95); fl = bureau_abel(S); h = S.carte(2.4, 2.4, "tex/mousse.png", (.98, -.1, 1.25), seul=True, col="#ff9a3a", opac=.35); A = S.acteur("abel", (0, .62, 1.72)); f0 = S.objet(S.feuille(1, .5, .62), (0, -.12, .79)); V0 = volee(S, 16); T = S.texte("250", .82, "#ffd23d", ep=.14, bord=.035); T2 = S.texte("ANS", .42, "#ffffff", ep=.1, bord=.028)
     def anime(t, u):
@@ -80,7 +57,7 @@ def p2(S):
 
 # ------------------------------------------------ 3. le tableau noir
 def p3(S):
-    S.lumiere((-.45, .8, -.7), .55, "#fff0d0", "#8a86d8", .68); piece(S, "mur_vert", "bois_roux"); S.objet(S.boite((3.4, .1, 2.24), "#8a4a1c", trait=.02), (0, 1.86, .72)); S.ecran("ardoise", 3.2, 2.05, (0, 1.79, 1.84), alpha=False); S.objet(S.boite((3.3, .16, .06), "#a35e26"), (0, 1.76, .72)); [S.objet(S.boite((.14, .04, .04), c), (x, 1.72, .78)) for x, c in ((-1.1, "#fff"), (-.8, "#ffd23d"), (.9, "#ff8a7a"))]
+    tableau_noir(S)
     c5 = S.texte("5", 1.25, "#ffd23d", ep=.16, bord=.04); X = S.objet(S.decoupe([(-.75, -.55), (-.55, -.75), (0, -.2), (.55, -.75), (.75, -.55), (.2, 0), (.75, .55), (.55, .75), (0, .2), (-.55, .75), (-.75, .55), (-.2, 0)], .2, "#ff4a3a", "#a81f2a", .025)); po = [S.carte(.5, .5, "tex/mousse.png", (0, 0, -5), seul=True, opac=.6) for _ in range(8)]
     def anime(t, u):
         K = S.K; L = {2: (-.62, 2.5), 3: (-.62, 2.1), 4: (-.62, 1.7)}; n = 4 if t > K["d4"] - .1 else 3 if t > K["d3"] - .1 else 2; c = V(-.62, 0, 2.48)
@@ -95,9 +72,6 @@ def p3(S):
     return anime
 
 # ------------------------------------------------ 4 et 5. Gauss
-def paquet(S, w=.66): return S.objet(S.boite((w, w * .7, .09), "#fbf1d8", dessus="tex/paquet.png", trait=.012))
-def chez_gauss(S):
-    S.lumiere((.6, .7, -.75), .62, "#ffe2b0", "#8a5a9a", .62); piece(S, "mur_rouge", "bois_roux"); S.tableau("fenetre_jour", 1.05, 1.42, 0, 1.93, 2.45); S.etagere(-1.55, 1.8, 1.95, 9, 1); S.etagere(1.55, 1.8, 1.95, 9, 5); S.etagere(-1.55, 1.8, 2.7, 8, 12); S.etagere(1.55, 1.8, 2.7, 8, 15); S.table(3.4, 1.15, .78, 0); S.pile(-1.3, .15, .78, 9, 3, .5); S.encrier(-.72, -.1, .78); S.tasse(-.98, -.35, .78)
 def p4(S):
     chez_gauss(S); S.pile(1.25, .15, .78, 6, 6, .55); G = S.acteur("gauss", (0, .68, 1.72)); P = paquet(S); po = [S.carte(.45, .45, "tex/mousse.png", (0, 0, -5), seul=True, col="#ffe9c8", opac=.6) for _ in range(8)]; V0 = volee(S, 8, w=.34)
     def anime(t, u):
@@ -123,11 +97,7 @@ def p5(S):
 
 # ------------------------------------------------ 6. Paris
 def p6(S):
-    S.lumiere((.75, -.35, -.55), .7, "#ffd9a0", "#9a6ac0", .7); S.brume("#f59a78", 7, 30, .8); S.ciel("couchant", 60, 36, 34, -5); S.objet(S.plaque(13, 13.5, "tex/institut.png", alpha=True, bas=True), (0, 24, -.5)); S.objet(S.sol(5.4, 60, "tex/paves.png", rep=(2.7, 30)), (0, 12, 0))
-    for c in (-1, 1):
-        S.objet(S.boite((.7, 60, .14), "#d8b0a0"), (c * 2.6, 12, 0))
-        for i in range(7): y = -3.2 + i * 3.1; h = 4.6 + 1.2 * hz(i * 3 + c); q = S.objet(S.boite((3.0, 1.9, h), "#c99a6a", face=f"tex/facade{1 + int(hz(i * 7 + c * 3) * 3)}.png", trait=.03), (c * 4.05, y, 0), (0, 0, -c * PI / 2)); S.objet(S.decoupe([(-1.6, 0), (1.6, 0), (1.25, .95), (-1.25, .95)], 2.1, "#4a4f9a", None, .03), (c * 4.05, y, h), (0, 0, -c * PI / 2)); S.objet(S.boite((.3, .3, .7), "#c4704a"), (c * 3.9, y + .5, h + .8))
-        for i in range(5): y = -1 + i * 4; S.objet(S.tour([(.1, 0), (.06, .2), (.04, 2.1), (.1, 2.15)], "#2b2a5a", 8), (c * 2.35, y, .12)); S.objet(S.tour([(.08, 0), (.16, .3), (.02, .45)], "#ffe08a", 6, .012, .01), (c * 2.35, y, 2.27))
+    rue_paris(S)
     A = S.acteur("abel", (0, 0, 1.75)); N = 17; R = []
     for i in range(N): o = S.liasse(.62, .4, .085, 50 + i, "tex/memoire.png") if i % 3 else S.livre(.64, .42, .09, S.LIV[i % 7], i); o["g"] = i; R.append(o)
     vol = volee(S, 12, w=.3)
@@ -141,8 +111,6 @@ def p6(S):
     return anime
 
 # ------------------------------------------------ 7 et 8. Cauchy
-def chez_cauchy(S):
-    S.lumiere((-.6, .75, -.7), .66, "#fff0c8", "#6a6ab0", .62); piece(S, "mur_vert", "bois_roux"); S.tableau("tableau_mer", .95, .78, -1.5, 1.93, 2.3); S.tableau("portrait_vieux", .8, .9, 1.5, 1.93, 2.35); S.table(3.4, 1.1, .78, 0)
 def p7(S):
     chez_cauchy(S); C = S.acteur("cauchy", (0, .66, 1.72))
     for i, (x, y, n) in enumerate(((-.95, -1.15, 24), (.95, -1.45, 26), (-1.35, -2.3, 22), (1.35, -2.6, 25), (-1.2, .1, 10), (1.2, .05, 12))): S.pile(x, y, .78 if y > -.5 else 0, n, 60 + i * 5, .62)
@@ -170,12 +138,8 @@ def p8(S):
     return anime
 
 # ------------------------------------------------ 9. la nuit polaire
-def nuit_neige(S, ciel):
-    S.lumiere((.5, .6, -.65), .42, "#bcd0ff", "#4a52b8", .62); S.brume("#5a66c8", 7, 28, .7); S.ciel(ciel, 64, 40, 34, -4); S.objet(S.plaque(28, 11, "tex/monts_nuit.png", alpha=True), (1, 25, 4)); S.objet(S.sol(70, 70, None, "#e4e8ff"))
 def p9(S):
-    nuit_neige(S, "aurore")
-    for i in range(16): S.sapin(-7 + i * 1.5 + hz(i), 3 + 5 * hz(i + 4), 2.2 + 1.6 * hz(i + 9))
-    for x in (-2.9, .75, 2.6): S.sapin(x, -1.6, 1.15)
+    foret_nuit(S)
     A = S.acteur("abel", (0, 0, 1.75)); va = S.objet(S.boite((.5, .2, .36), "#8a4a1c", trait=.018)); an = S.objet(S.boite((.16, .05, .06), "#5b2a10")); nei = S.flocons(260, ((-6, 8), (-2.6, 6), (0, 5)), .8); H = S.ecran("mouchoir", 1.5, 1.5, (0, -40, 1.5), seul=True); S.objet(S.plaque(9, 9, None, "#3a1030", seul=True), (0, -39, 1.5)); bu = [S.carte(.3, .3, "tex/mousse.png", (0, 0, -5), seul=True, col="#e6e9ff", opac=.7) for _ in range(5)]
     def anime(t, u):
         K = S.K; nei(t, -1.3); x = -1.9 + 1.25 * min(u, K["malade"] - S.a); m = t - K["malade"]; s = t - K["sang"]; A.pose(x=x + (.03 * math.sin(t * 42) if m > 0 else 0), z=1.75 + (abs(math.sin(t * 8)) * .04 if m < 0 else -.06 * abs(math.sin(t * 19))), penche=.06); p = (x + .47, -.05, .55) if m < 0 else (x + .55, -.05, max(.0, .55 - 5 * m * m)); va.location = p; an.location = V(p) + V(0, 0, .36)
@@ -230,12 +194,7 @@ def p12(S):
 
 # ------------------------------------------------ 13. le cimetière
 def p13(S):
-    nuit_neige(S, "nuit"); S.lumiere((-.55, .6, -.6), .5, "#c8d4ff", "#4a4aa8", .66)
-    for i in range(18): x = (hz(i) - .5) * 15; S.sapin(x + (2.2 if x > 0 else -2.2), 2.5 + 8 * hz(i + 4), 2.2 + 1.8 * hz(i + 9))
-    for x, y, h in ((-1.7, -5.4, 2.6), (1.55, -4.1, 2.4), (-1.6, -2.6, 2.0), (2.0, -1.4, 2.2)): S.sapin(x, y, h)
-    P = [(-.72, 0), (.72, 0), (.72, 1.35)] + [(.72 * math.cos(a), 1.35 + .62 * math.sin(a)) for a in [PI * k / 14 for k in range(1, 14)]] + [(-.72, 1.35)]; S.objet(S.decoupe(P, .3, "#9d9abc", "#6d6a92", .024), (0, 0, 0)); S.objet(S.plaque(1.3, 1.66, "tex/tombe.png"), (0, -.165, 1.0)); N = [(.8 * math.cos(a), 1.35 + .7 * math.sin(a)) for a in [PI * (.12 + .76 * k / 14) for k in range(15)]] + [(.66 * math.cos(a), 1.33 + .57 * math.sin(a) + .02 * math.sin(k * 2)) for k, a in enumerate([PI * (.88 - .76 * k / 14) for k in range(15)])]; S.objet(S.decoupe(N, .36, "#ffffff", "#dfe2ff", .02))
-    for x, y, r in ((-.75, -.1, .42), (.7, -.15, .5), (0, -.2, .55), (1.6, .8, .7), (-1.8, .6, .8)): S.objet(S.boule(r, "#f4f5ff", 14, 0), (x, y, -.16), ech=(1.5, 1, .55))
-    for x, y in ((-2.5, 1.4), (2.6, 1.9)): S.objet(S.boite((.16, .14, 1.3), "#6d6a92", trait=.02), (x, y, 0)); S.objet(S.boite((.8, .14, .16), "#6d6a92", trait=.02), (x, y, .82))
+    cimetiere(S)
     L = lettre(S, .7); nei = S.flocons(170, ((-4, 4), (-7, 6), (0, 5)), .35)
     def anime(t, u):
         nei(t, .15); a = sort(u / .75); k = cl((u - .1) / 1.95); g = 1 - (1 - k) ** 1.6; x = .55 * math.sin(k * 9) * (1 - k); L.location = (x, lerp(-3.2, -.72, g), lerp(2.7, .2, g)); L.rotation_euler = (lerp(-.3, -PI / 2 + .25, g), .5 * math.sin(k * 9 + 1) * (1 - k), .7 * math.sin(k * 7) * (1 - k) - .2 * k)
@@ -246,8 +205,7 @@ def p13(S):
 def p14(S):
     S.lumiere((-.35, .8, -.8), .7, "#fff0c0", "#5a7ac0", .62); S.mur("mur_bleu"); S.parquet("bois_sombre", 6, 7); S.etagere(-1.5, 1.8, 2.0, 9, 21); S.etagere(1.5, 1.8, 2.0, 9, 25); A = S.acteur("savant", (0, .5, 1.72)); H = [S.objet(S.liasse(.6, .45, .1, i).data if False else S.boite((.62, .46, .1), "#efe0b8", dessus=f"tex/feuille{i % 3 + 1}.png", trait=.012, jeu=.02, g=i), ((hz(i) - .5) * 2.6, -.4 - .7 * hz(i + 40), .08 * (i % 13) * (1 - abs((hz(i) - .5) * 1.1))), (0, 0, hz(i + 8) * 3)) for i in range(78)]
     M = S.objet(S.boite((.62, .1, .84), "#efe0b8", face="tex/memoire.png", trait=.016)); V0 = volee(S, 22, w=.36); ha = S.carte(2.8, 2.8, "tex/mousse.png", (0, .52, -9), seul=True, col="#ffe48a", opac=.6)
-    # la scène de théâtre, plus loin
-    Y = -30; S.objet(S.plaque(9, 7, "tex/rideau.png", alpha=False, bas=True, rep=(2, 1)), (0, Y + 2, 0)); S.objet(S.sol(9, 8, "tex/bois_roux.png", rep=(4.5, 4)), (0, Y - 1, 0)); S.objet(S.boite((9, .12, .16), "#d9a02a"), (0, Y + 1.9, 0)); [S.objet(S.boite((.1, .1, z), "#7a3a14", trait=.014), (x, Y + y, 0)) for x in (-.42, .42) for y, z in ((-.35, .8), (.35, 2.1))]; S.objet(S.boite((1.0, .84, .12), "#a85a22"), (0, Y, .78)); S.objet(S.boite((.92, .06, .95), "#2f62a8"), (0, Y + .35, 1.12)); S.objet(S.boite((1.0, .1, .16), "#a85a22"), (0, Y + .35, 2.04)); fa = S.objet(S.tour([(1.35, 0), (.18, 5.5)], cols=["#ffe9a0"], coque=0), (0, Y, 0)); fa.data.materials[0] = S.mat("#ffe9a0", seul=True, opac=.05); S.objet(S.tour([(1.35, .004), (1.34, .012)], "#ffdf9a", 26, .0), (0, Y, 0))
+    Y = -30; fa = theatre(S, Y) # plus loin
     P = S.objet(None, (0, Y - .1, 2.0)); r1 = S.objet(S.decoupe([(-.02, 0), (-.2, .62), (-.05, .62), (.08, .06)], .02, "#2f62c0", None, .012)); r2 = S.objet(S.decoupe([(.02, 0), (.2, .62), (.05, .62), (-.08, .06)], .02, "#e23b32", None, .012), (0, -.02, 0)); d = S.objet(S.tour([(.3, 0), (.32, .02), (.32, .05), (.3, .07)], "#f0b429", 24, .016), (0, .0, -.28), (PI / 2, 0, 0)); fd = S.objet(S.plaque(.6, .6, "tex/medaille.png"), (0, -.085, -.28)); [setattr(o, "parent", P) for o in (r1, r2, d, fd)]
     def anime(t, u):
         K = S.K; r = t - K["retrouve"]; g = t - K["acad"]
@@ -263,7 +221,7 @@ def p14(S):
 
 # ------------------------------------------------ 15. la salle de prépa
 def p15(S):
-    S.lumiere((-.7, .65, -.7), .55, "#fff0c8", "#a89ad0", .7); S.mur("mur_vert", 6.5, 5, lambris=True); S.objet(S.plaque(6.5, 4.9, None, "#f2dfae", bas=True), (0, 1.985, 0)); S.parquet("bois_clair"); S.objet(S.boite((3.3, .1, 2.1), "#8a4a1c", trait=.02), (-.1, 1.86, .85)); S.ecran("ardoise", 3.1, 1.95, (-.1, 1.79, 1.9), alpha=False); po = S.ecran("portrait", .95, 1.12, (2.2, 1.8, 2.25)); A = S.acteur("prof", (-.95, .95, 1.72)); S.objet(S.boite((1.6, .6, .8), tex="tex/bois_roux.png", rep=1.6), (-1.0, .3, 0)); S.pile(-1.55, .3, .8, 4, 3, .4)
+    classe(S); po = S.ecran("portrait", .95, 1.12, (2.2, 1.8, 2.25)); A = S.acteur("prof", (-.95, .95, 1.72)); S.objet(S.boite((1.6, .6, .8), tex="tex/bois_roux.png", rep=1.6), (-1.0, .3, 0)); S.pile(-1.55, .3, .8, 4, 3, .4)
     T = []
     for i, (x, y, c, v) in enumerate(((-.9, -1.55, "#3a2018", "#c4482c"), (.75, -1.45, "#d9a441", "#2f62c0"), (1.95, -1.1, "#6e3b1c", "#1f8a5a"), (-2.1, -1.0, "#1c1430", "#d9921f"))): d = S.objet(None, (x, y, 0)); a = S.objet(S.boule(.36, c, 18, .026), (0, 0, 1.12)); a.parent = d; a = S.objet(S.tour([(.52, 0), (.5, .45), (.3, .72), (.16, .8)], v, 18, .026)); a.parent = d; T.append(d); S.objet(S.boite((1.3, .5, .06), tex="tex/bois_clair.png", rep=1.2), (x, y + .55, .72))
     def anime(t, u):
