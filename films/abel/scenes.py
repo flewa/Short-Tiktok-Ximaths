@@ -220,16 +220,7 @@ def p14(S):
     return anime
 
 # ------------------------------------------------ 15. la salle de prépa
-def p15(S):
-    classe(S); po = S.ecran("portrait", .95, 1.12, (2.2, 1.8, 2.25)); A = S.acteur("prof", (-.95, .95, 1.72)); S.objet(S.boite((1.6, .6, .8), tex="tex/bois_roux.png", rep=1.6), (-1.0, .3, 0)); S.pile(-1.55, .3, .8, 4, 3, .4)
-    T = []
-    for i, (x, y, c, v) in enumerate(((-.9, -1.55, "#3a2018", "#c4482c"), (.75, -1.45, "#d9a441", "#2f62c0"), (1.95, -1.1, "#6e3b1c", "#1f8a5a"), (-2.1, -1.0, "#1c1430", "#d9921f"))): d = S.objet(None, (x, y, 0)); a = S.objet(S.boule(.36, c, 18, .026), (0, 0, 1.12)); a.parent = d; a = S.objet(S.tour([(.52, 0), (.5, .45), (.3, .72), (.16, .8)], v, 18, .026)); a.parent = d; T.append(d); S.objet(S.boite((1.3, .5, .06), tex="tex/bois_clair.png", rep=1.2), (x, y + .55, .72))
-    def anime(t, u):
-        K = S.K; l = t - K["lui"]; g = t - K["groupe"]; A.pose(large=1 + .06 * choc(t, K["groupe"]), haut=1 - .06 * choc(t, K["groupe"])); k = sort((l + .1) / .28); b = rebond((l + .02) / .35); po.scale = (1 + .22 * b if l > -.02 else 1,) * 3; po.rotation_euler.y = .16 * choc(t, K["lui"], .5, 8)
-        for i, d in enumerate(T): d.location.z = .05 * abs(math.sin(t * 6 + i)); d.rotation_euler.y = .04 * math.sin(t * 4 + i)
-        if g < -.05: q = sort(u / .8); S.cam(mix((1.6, -4.6, 2.5), (.35, -2.9, 1.9), q), (-.35, 1.2, 1.55), -.1 * (1 - q))
-        else: a = mix((-.2, -2.75, 1.6), (-.15, -2.5, 1.7), sort((g + .05) / .3)); S.cam(a.lerp(V(2.0, -.2, 2.05), k), mix((-.15, 1.6, 1.62), (2.2, 1.8, 2.05), k), .2 * math.sin(k * PI))
-    return anime
+def p15(S): return cours_portrait(S, "groupe", "lui")
 
 # ------------------------------------------------ 17. le téléphone
 def p17(S):
