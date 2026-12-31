@@ -47,6 +47,15 @@ Accessoires prêts à l'emploi dans `dessin(o, t)` : `studio/accessoires.js` (pa
 
 `appel` : repère où s'affiche « Trouve la solution… ximaths.fr » (par défaut `@appel`).
 
+## Style « histoire » (vraies histoires de mathématiciens)
+Modèle : `films/abel/film.js`. Mettre `style: "histoire"` ; le dessin vient de `histoire.js`, dans l'esprit de la vidéo Galois.
+- **Récit en boucles** : enjeu (un personnage, un risque, une urgence) → question → fausse piste (on fait croire A, c'est B) → relance avant que la boucle se ferme.
+- Limites propres à ce style : 205 mots, 66 s, 10 nombres, phrases de 20 mots. Viser un plan toutes les 2 à 4 s.
+- Un plan = `dit`, `cam: { de, a, choc }` et `scene(o, t, u)` : `t` temps du film, `u` temps depuis le début du plan. `muet: true` cache les sous-titres (carton de fin, `o.fin`).
+- `o` fournit les personnages (`o.perso({ p: "abel", yeux, bouche, mains… })`), les décors (`mur`, `fenetre`, `etagere`, `bureau`, `table`, `cadre`) et les objets (`feuille`, `lettre`, `pile`, `bougie`, `plume`…).
+- `silence: "repère"` coupe la musique 2,5 s à cet instant ; `sujet` complète la ligne de l'exercice sur le carton de fin.
+- Chaque fait doit avoir une source, notée en tête du film.
+
 ## Musique
 Morceaux de Kevin MacLeod, liste dans `musiques/musiques.json`. Licence CC BY 4.0 : **le crédit est obligatoire dans la description**, il est déjà dans les deux textes de publication.
 
