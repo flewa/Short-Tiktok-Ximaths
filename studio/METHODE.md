@@ -15,8 +15,8 @@
 3. **Voix.** Une seule prise, accélérée de 7 % (`atempo=1.07`). Un silence d'environ 1,3 s après la phrase la plus forte.
 4. **Découpage.** Un repère `@nom` sur chaque mot fort. Un plan toutes les 2 à 3 s, et dans chaque plan un changement d'angle ou d'échelle toutes les 1 à 1,5 s, calé sur un repère. Écrire pour chaque plan : décor, geste du personnage, objet qui bouge, mouvement de caméra.
 5. **Reprendre avant de créer.** Pour chaque plan, dans cet ordre : un plan déjà calculé (`reserve/catalogue.jpg`), sinon un décor existant (`decors.py`), sinon un décor nouveau. Viser **2 ou 3 décors nouveaux au plus** par vidéo. `film.js` contient les visages et ce qui s'écrit, `scenes.py` la 3D.
-6. **Images témoins** : 3 à 5 par plan, à 36 % (30 s pour 30 images). Corriger les cadrages.
-7. **Essai animé** : une image sur trois à 22 %, montée avec sous-titres et passages. Regarder **toutes** les planches. C'est ici que se voient les vrais défauts, jamais après le calcul final.
+6. **Images témoins** : 3 à 5 par plan, à 36 % (30 s pour 30 images) : `studio/relief/essai.sh <nom> temoins planche.jpg "0:.1,.5 3:.2"`. Corriger les cadrages.
+7. **Essai animé** : `studio/relief/essai.sh <nom> anime <dossier>` calcule une image sur six en petit et la monte avec sous-titres et passages (35 s). Regarder **toutes** les planches. C'est ici que se voient les vrais défauts, jamais après le calcul final.
 8. **Son** : vérifier les niveaux, puis faire réécouter le mixage par la reconnaissance vocale : le score doit rester proche de celui de la voix seule (Abel : 0,946 contre 0,953).
 9. **Calcul final**, en arrière-plan, une seule fois.
 10. **Contrôle** : planche, **4 ou 5 images en pleine taille** (un ciel en marches d'escalier ne se voit pas en petit : à faire aussi avant le calcul final), durée, volume, textes à 0 erreur. Puis envoi, et seulement ensuite la question de la publication.
@@ -35,6 +35,9 @@
 | Vent ou ambiance trop forts dans un silence | Volume de 0,15 à 0,25. |
 | Écriture au tableau pas finie avant la coupe | Finir d'écrire 0,3 s avant la fin du plan. |
 | Ciel ou fond en marches d'escalier | Texture trop petite : échelle 2 au moins pour ce qui est loin et large. |
+| Sous-titre sur le bas du visage en gros plan | Viser plus bas avec la caméra : le visage remonte dans l'image. |
+| Objet symbolique peu lisible en petit (une casquette ressemblait à un casque) | Choisir une forme reconnue au premier coup d'œil : un violon a marché. |
+| Voix refusée : « Free generations are busy » | Rien n'est débité. Un essai par tour, puis attendre une vingtaine de minutes ; avancer les essais avec des temps estimés. |
 | Bord du ciel visible | La caméra tourne trop sur le côté dans un décor extérieur. |
 
 # Plan pour calculer vite
@@ -59,16 +62,17 @@ Essayés sans gain : retirer les lampes cachées, changer le filtre des points, 
 | Abel, première version | 1 478 | 54 min (mesuré) |
 | Mêmes plans, réglages rapides | 1 478 | environ 27 min |
 | + un tiers des images en plans calmes `demi` | environ 1 230 | environ 23 min |
-| + fin commune et un ou deux plans empruntés | environ 1 000 | **environ 18 min** |
+| + fin commune et un ou deux plans empruntés | environ 1 000 | environ 18 min |
+| **Cantor** (51 s, réglages rapides, fin commune empruntée) | 1 283, dont une quarantaine devinées | **24 min (mesuré)**, plus 2 min de montage |
 
-Estimations tirées des mesures ci-dessus, à remplacer par le temps réel de la prochaine vidéo.
+Les lignes « environ » restent des estimations. Pour descendre sous 24 min : emprunter un ou deux plans d'histoire et mettre plus de plans calmes en `demi`.
 
 ## Règles
 1. **Un seul calcul final.** Ce qui a coûté le plus après le calcul lui-même, ce sont les reprises : tout voir dans l'essai animé.
 2. `demi: true` quand rien ne vole et que personne ne marche : visage qui parle, lettre posée, chaise, calendrier arrêté, portrait. Jamais sur un choc, un objet qui tombe, des feuilles, une marche ou une foule (essai sur la tombe d'Abel : l'enveloppe qui tombe bave).
 3. La fin est toujours la même : `telephone`, `trois_etudiants`, puis le carton. La phrase dite peut changer un peu, le plan s'étire à sa durée.
-4. Ranger dans la réserve chaque nouveau plan réutilisable, et dans `decors.py` chaque nouveau décor. La réserve pèse 25 Mo pour 16 plans : n'y mettre que ce qui resservira.
-5. Un plan emprunté montre le même personnage : `gauss_pile` pour une histoire où Gauss ignore quelqu'un, `cauchy_egare` pour un mémoire perdu (Galois). Jamais Abel à la place d'un autre. Le nom « N. H. Abel » se lit sur `gauss_recoit`, `cauchy_lit` et `savant_trouve`.
+4. Ranger dans la réserve chaque nouveau plan réutilisable, et dans `decors.py` chaque nouveau décor. La réserve pèse 33 Mo pour 21 plans : n'y mettre que ce qui resservira.
+5. Un plan emprunté montre le même personnage : `gauss_pile` pour une histoire où Gauss ignore quelqu'un, `cauchy_egare` pour un mémoire perdu (Galois). Jamais Abel à la place d'un autre. Sans personnage, donc utilisables partout : `zero_un` (les nombres entre 0 et 1), `deux_infinis`, `chaise_vide`. Le nom « N. H. Abel » se lit sur `gauss_recoit`, `cauchy_lit` et `savant_trouve`.
 6. Ne pas reprendre plus de 3 ou 4 plans par vidéo, et pas les mêmes deux vidéos de suite (hors fin commune) : les abonnés le verraient.
 7. Plusieurs vidéos d'un coup : préparer et valider tous les essais d'abord, puis lancer les calculs finaux à la suite, sans surveillance.
 
