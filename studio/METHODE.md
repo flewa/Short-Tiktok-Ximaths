@@ -65,7 +65,7 @@ Estimations tirées des mesures ci-dessus, à remplacer par le temps réel de la
 
 ## Règles
 1. **Un seul calcul final.** Ce qui a coûté le plus après le calcul lui-même, ce sont les reprises : tout voir dans l'essai animé.
-2. `demi: true` quand rien ne vole et que personne ne marche : visage qui parle, lettre, tombe, chaise, calendrier arrêté, portrait. Jamais sur un choc, des feuilles, une marche ou une foule.
+2. `demi: true` quand rien ne vole et que personne ne marche : visage qui parle, lettre posée, chaise, calendrier arrêté, portrait. Jamais sur un choc, un objet qui tombe, des feuilles, une marche ou une foule (essai sur la tombe d'Abel : l'enveloppe qui tombe bave).
 3. La fin est toujours la même : `telephone`, `trois_etudiants`, puis le carton. La phrase dite peut changer un peu, le plan s'étire à sa durée.
 4. Ranger dans la réserve chaque nouveau plan réutilisable, et dans `decors.py` chaque nouveau décor. La réserve pèse 25 Mo pour 16 plans : n'y mettre que ce qui resservira.
 5. Un plan emprunté montre le même personnage : `gauss_pile` pour une histoire où Gauss ignore quelqu'un, `cauchy_egare` pour un mémoire perdu (Galois). Jamais Abel à la place d'un autre. Le nom « N. H. Abel » se lit sur `gauss_recoit`, `cauchy_lit` et `savant_trouve`.
