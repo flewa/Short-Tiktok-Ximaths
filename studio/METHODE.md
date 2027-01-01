@@ -67,6 +67,15 @@ Essayés sans gain : retirer les lampes cachées, changer le filtre des points, 
 
 Les lignes « environ » restent des estimations. Pour descendre sous 24 min : emprunter un ou deux plans d'histoire et mettre plus de plans calmes en `demi`.
 
+## Rendu « cinéma » (`rendu: "cine"`, modèle Hippase, 47,6 s)
+Mesuré : 613 images calculées, environ 32 min de 3D, 19 min pour passer à 60 images/s et ajouter les effets d'objectif, 2 min 30 de montage. Soit **environ 55 min**, le double de l'ancien style.
+- Réglages retenus : 50 % de la taille, 4 rayons par point puis débruitage, `pas` 3 sur les plans calmes, 2 ailleurs, 1 pour une explosion. Plus de rayons ne se voit pas et coûte trois fois plus.
+- Ce qui a fait gagner le plus : une petite carte du ciel (`sample_map_resolution`), les boucles de cheveux fusionnées en une maille, pas d'arbre de lumières.
+- **Sous-titre : rien d'important entre 67 % et 78 % de la hauteur.** Le vérifier sur les témoins avant le calcul : quatre plans ont dû être refaits pour ça (21 min).
+- Vérifier aussi : tête entière dans le cadre, doigt ou main devant le visage, objet modèle resté à l'origine (passer par `forme()`).
+- Bruitages forts (tonnerre, pierres) : volume 0,15 à 0,4, sinon ils couvrent la voix. `studio.mjs son <film>` refait seulement le son.
+- Plans rangés dans la réserve pour ce style : `cine_capuches`, `cine_epave`, `cine_telephone`, `cine_trois_etudiants`. Ne pas les mélanger avec les plans dessinés.
+
 ## Règles
 1. **Un seul calcul final.** Ce qui a coûté le plus après le calcul lui-même, ce sont les reprises : tout voir dans l'essai animé.
 2. `demi: true` quand rien ne vole et que personne ne marche : visage qui parle, lettre posée, chaise, calendrier arrêté, portrait. Jamais sur un choc, un objet qui tombe, des feuilles, une marche ou une foule (essai sur la tombe d'Abel : l'enveloppe qui tombe bave).
