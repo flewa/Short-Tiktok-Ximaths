@@ -28,6 +28,9 @@ const plans = [
 export default {
   style: "relief", rendu: "cine", exercice: 35, sujet: "l'aire entre deux courbes", musique: "armees", silence: "tombe", musiqueApres: "antique", reste: 1.1,
   coupes: [["ordre", -0.1], ["tue", -0.05], ["grace", -0.12]],
+  eclairs: [["cercle", 0.14, "255,210,140", 0.5], ["dieux", 0.18, "210,225,255", 0.5], ["ordre", 0.16, "255,200,140", 0.5], ["tombe", 0.5, "0,0,0", 1]],
+  vitesse: [["soldat", 0.3, "255,190,120"], ["entre", 0.35, "255,190,120"]],
+  sons: [["souffle", "soldat", 0.05, 0.5], ["vent", "flotte", 0, 0.08], ["ecroule", "griffe", 0.1, 0.12], ["tempete_courte", "lache", 0.55, 0.3], ["tonnerre", "dieux", 0, 0.22], ["ecroule", "entre", 0.7, 0.35], ["plume", "dessine", 0.1, 0.4], ["plume", "sable", 0.2, 0.4], ["ecroule", "tue", 0.28, 0.3], ["vent", "tombe", 0.3, 0.08], ["pop", "boule", 0.35, 0.6], ["pop", "boule", 0.95, 0.5], ["pop", "deux", 1.4, 0.7], ["papiers", "oubli", 0, 0.25], ["papiers", "ans", 1.6, 0.25], ["fete", "grace", 0.1, 0.2], ["photo", "photo", 0.1, 0.5]],
   titre: "Tué pour un cercle dans le sable ⚔️",
   description: "Il y a 2 200 ans, Archimède défend sa ville contre les Romains avec ses inventions. Le général romain ordonne de ne pas le tuer. Un soldat le tue quand même, pendant qu'il dessine un cercle dans le sable. Sur sa tombe, il voulait une boule dans un cylindre : la boule occupe exactement deux tiers du cylindre. C'est comme ça que Cicéron a retrouvé la tombe, 137 ans plus tard. Sur ximaths.fr, tu envoies la photo de ta copie et trois étudiants te disent ce qui est juste. Pour commencer : l'exercice 35, l'aire entre deux courbes 👇",
   mots_cles: "#maths #prepa #Archimède #PCSI #histoire #geometrie",
