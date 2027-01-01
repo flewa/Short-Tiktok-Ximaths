@@ -1,76 +1,9 @@
 # Mise en scène du film sur Hippase, en rendu « cinéma » (voir studio/relief/cine.py)
 from cine import *
-OR, ROSE, CYAN = "#ffa51e", "#ff3f6e", "#39d5ff"
-si = math.sin
-def forme(o): d = o.data; d.materials[0].cycles.emission_sampling = "NONE"; bpy.data.objects.remove(o); return d # ne garder que la forme, pour la semer
-def or_(S, lum=.9): return S.mat(OR, .22, 1., lum=lum, varie=.05, use=.1)
+from antique import *
 def hippase(S, **k): return Perso(S, **k)
 def pyth(S): return Perso(S, robe="#f4f1ea", cheveux="#d8d4cc", drape="#3c56a8", iris="#3c6ea8", ech=1.12)
 def garde(S, k=0): return Perso(S, robe="#33323f", capuche=("#2a2836", "#35293a", "#232a38")[k % 3], drape="#2a2836", iris=("#7f93a8", "#6b8a5e", "#8a6b4a")[k % 3], cheveux=("#8a8a8a", "#4a3020", "#b8b0a4")[k % 3])
-def colonne(S, x, y, h=4.2, r=.3, m=None, z=0, pere=None, haut=True):
-    m = m or S.marbre(); p = S.obj(None, (x, y, z), pere=pere); can = lambda a, k: 1 - .06 * abs(si(a * 10)) ** .6 if .03 < k < .97 else 1
-    S.boite((r * 3, r * 3, .16), m, .02, pere=p); S.tour([(r * 1.35, .16), (r * 1.4, .24), (r * 1.15, .32), (r, .36)], m, 40, pere=p); S.tour([(r, .36), (r, .5), (r * .98, h * .5), (r * .88, h - .34), (r * .88, h - .3)], m, 120, pere=p, plis=can)
-    if haut: S.tour([(r * .9, h - .32), (r * 1.3, h - .16), (r * 1.35, h - .12)], m, 40, pere=p); S.boite((r * 3, r * 3, .14), m, .02, (0, 0, h - .12), pere=p)
-    return p
-def torche(S, x, y, z=0, h=1.5, force=55.):
-    f = S.mat("#3a3230", .5, .9, relief=.3, grain=30); S.tour([(.16, 0), (.05, .05), (.035, h - .15), (.06, h - .1), (.15, h), (.13, h + .02)], f, 20, (x, y, z)); return S.feu((x, y, z + h + .07), .42, force)
-def dallage(S, w=14, d=14, mouille=0., y=0): return S.sol(w, d, S.marbre("#cfc4b4", "#7d7480", .7, .3, mouille), (0, y, 0))
-def marches(S, n=4, w=6, y=1., m=None): [S.boite((w, 3, .2), m or S.marbre("#e2d8c8"), .02, (0, y + k * .42 + 1.5, k * .2)) for k in range(n)]
-def coque(S, a=0., b=1., m=None, L=3.6, mouille=.6): # une partie de la barque, de a à b dans la longueur (le long de x)
-    m = m or S.bois("#8a5230", "#3a2012", 1., .4, mouille); N, M = 22, 12; P, F = [], []
-    for i in range(N + 1):
-        s = lerp(a, b, i / N); x = (s - .5) * L; w = .62 * max(.02, math.sin(PI * s)) ** .55; h = .62 + .55 * abs(2 * s - 1) ** 3; q = .28 * abs(2 * s - 1) ** 2.5
-        for j in range(M + 1): u = j / M * 2 - 1; cr = .012 * ((j * 1.0) % 2); P.append((x + .12 * (2 * s - 1) * abs(u), (w + cr) * u * (1 - .15 * (1 - abs(u))), q + (h - q) * abs(u) ** 2.1))
-    F = [(i * (M + 1) + j, i * (M + 1) + j + 1, (i + 1) * (M + 1) + j + 1, (i + 1) * (M + 1) + j) for i in range(N) for j in range(M)]; o = S.obj(S.maille(P, F, m)); so = o.modifiers.new("e", "SOLIDIFY"); so.thickness = .05; so.offset = 0
-    for g in (0, M): S.tube([V(P[i * (M + 1) + g]) + V(0, 0, .02) for i in range(0, N + 1, 2)], .04, m, pere=o)
-    for s in (.3, .5, .72):
-        if a <= s <= b: S.boite((.2, 1.05 * math.sin(PI * s) ** .55, .05), m, .01, ((s - .5) * L, 0, .42), pere=o)
-    return o
-def barque(S, voile=True, mouille=.6):
-    p = S.obj(None); c = [coque(S, 0, .5, mouille=mouille), coque(S, .5, 1, mouille=mouille)]; [setattr(o, "parent", p) for o in c]; b = S.bois("#8a5230", "#3a2012", 1., .4, mouille, 2); mat_ = S.obj(None, (.35, 0, .2), pere=p); S.tube([(0, 0, 0), (0, 0, 1.2), (.02, 0, 2.7)], .05, b, pere=mat_); v = None
-    if voile:
-        S.tube([(-.95, -.02, 2.3), (0, -.05, 2.38), (.95, -.02, 2.3)], .035, b, pere=mat_); t = S.mat("#d8c9a8", .9, relief=.25, grain=50, velours=.3, varie=.15); N = 18; P = [((i / N - .5) * 1.8, 0, 2.3 - j / N * 1.45) for j in range(N + 1) for i in range(N + 1)]; F = [(j * (N + 1) + i, j * (N + 1) + i + 1, (j + 1) * (N + 1) + i + 1, (j + 1) * (N + 1) + i) for j in range(N) for i in range(N)]; v = S.obj(S.maille(P, F, t), pere=mat_)
-        def souffle(tt, k=1.):
-            for q, vt in enumerate(v.data.vertices): i, j = q % (N + 1), q // (N + 1); x, z = i / N, j / N; vt.co.y = -.45 * k * math.sin(PI * x) * math.sin(PI * min(1, z * 1.05)) - .06 * k * si(tt * 9 + x * 7 + z * 5) * z; vt.co.z = 2.3 - z * 1.45 + .05 * k * si(tt * 11 + x * 9) * z
-            v.data.update()
-        p["v"] = 1; S.souffle = souffle
-    return p, c, mat_
-def pose_mer(o, zn, roulis=0., tourne=0., dz=0.): # incline un objet selon la vague
-    z, n = zn; o.location.z = z + dz; q = V(0, 0, 1).rotation_difference(n.lerp(V(0, 0, 1), .45)); o.rotation_mode = "QUATERNION"; o.rotation_quaternion = q @ Quaternion((0, 0, 1), tourne) @ Quaternion((1, 0, 0), roulis)
-def suivi(A, p, loc, **k): # personnage accroché à un objet
-    if A.o.parent is None: A.o.parent = p
-    A.pose(x=loc[0], y=loc[1], z=loc[2], **k)
-def debris(S, me, n, centre, g=1, v=4., t0=0., ech=(.5, 1.4), sol=0., haut=1., etale=(1, 1, 1)): # éclats lancés, qui retombent, rebondissent et roulent ; trajectoires calculées
-    L = S.grappe([(0, 0, -50)] * n, me[0], 1.); [setattr(o, "data", me[k % len(me)]) for k, o in enumerate(L)]; D = []
-    for k in range(n): a, b = hz(g + k) * 2 * PI, hz(g * 3 + k); e = .35 + .9 * hz(k + g * 7); D.append((V(centre) + V((hz(k + 1) - .5) * etale[0], (hz(k + 2) - .5) * etale[1], (hz(k + 3) - .5) * etale[2]), V(math.cos(a) * b * v, math.sin(a) * b * v * .8 - .5, (.35 + hz(k + 4)) * v * haut), lerp(*ech, hz(k + 5))))
-    def f(t):
-        u = t - t0
-        for k, (o, (p, w, e)) in enumerate(zip(L, D)):
-            o.hide_render = u < 0
-            if u < 0: continue
-            q, vz, z, r = u, w.z, p.z, 1.
-            for _ in range(3): # rebonds
-                T = (vz + math.sqrt(max(0, vz * vz + 2 * 9.8 * (z - sol)))) / 9.8
-                if q < T: break
-                q -= T; vz = .32 * math.sqrt(max(0, vz * vz + 2 * 9.8 * (z - sol))); z = sol; r *= .5
-            else: q = 0; vz = 0
-            h = 1 - math.exp(-u * 1.6); o.location = (p.x + w.x * h / 1.6, p.y + w.y * h / 1.6, max(sol + .01, z + vz * q - 4.9 * q * q)); o.rotation_euler = (h * 9 * hz(k), h * 11 * hz(k + 1), h * 7); o.scale = (e,) * 3
-    return f
-def embruns(S, n=160, g=5): # gouttes et écume arrachées aux crêtes
-    me = forme(S.boule(.02, S.mat("#dfeef4", .15, verre=.6, ior=1.33), n=8)); L = S.grappe([(0, 0, -50)] * n, me, [.4 + 1.3 * hz(i + g) ** 2 for i in range(n)])
-    def f(t, src, k=1.):
-        for i, o in enumerate(L): T = .7 + .6 * hz(i + g); u = (t / T + hz(i)) % 1 * T; c = math.floor(t / T + hz(i)); h = lambda q: hz(i * 3 + c * 17 + q); o.location = (src[0] + (h(1) - .5) * src[3] + (h(2) - .3) * 2.2 * u, src[1] + (h(3) - .5) * src[4] - .8 * u, src[2] + (1.5 + 3 * h(4)) * k * u - 4.9 * u * u)
-    return f
-
-def tempete(S, a, b, vague=1.9, x=0.):
-    S.ciel("#27364e", "#070b16", "#04070c", .55, nuages=.9, ncol="#50607c", nombre="#0a0e18", seuil=.34, ech=1.8); S.brume("#1a2740", .035, .1, .8); mer, m = S.mer(vague, 17., 1.35, 26, 3, 12, "#010d14", "#0c4a50", .32); S.zone((-5, 5, 6), (0, 0, 1), 900, "#7fa6ff", 3); S.zone((4, -5, 5), (0, 0, 1), 260, "#a9c4ff", 3); z = S.flotte(mer, m, [(x - 1.1, 0), (x, 0), (x + 1.1, 0)], a, b)
-    def etat(t): q = z(t); n = sum((k[1] for k in q), V(0, 0, 0)).normalized(); n = V(-(q[2][0] - q[0][0]) / 2.2 * .8 + n.x * .2, n.y * .6, 1).normalized(); return (sum(k[0] for k in q) / 3, n)
-    return mer, m, etat
-def flash(S, t, L): # éclat des éclairs : L = [(instant, force)…]
-    k = 0
-    for a, f in L: u = t - a; k = max(k, f * (math.exp(-u * 9) * (1 if (u * 30) % 4 > 1 or u > .15 else .35)) if u >= 0 else 0)
-    return k
-
 def p0(S): # la barque dans la tempête
     K = S.K; mer, m, etat = tempete(S, S.a + 2, S.b + 2.2); p, c, mt = barque(S); mt.location.x = .62; mt.scale = (.86, 1, .92); A = hippase(S, mouille=.8); pl = S.pluie(300, ((-3, 3), (-1.9, 4), (-1, 6)), .5); em = embruns(S); S.bouge = [p]; la = S.point((-.95, -.6, 1.05), 62, "#ffa040", .05); la.parent = p; S.zone((1.6, -3.4, 2.6), (-.4, 0, 1.3), 120, "#b8ccff", 1.2); lb = S.boule(.07, S.lueur("#ffb050", 30), (-1.05, -.3, .95), pere=p); S.boite((.17, .17, .03), S.mat("#2a2018", .5, .8), .01, (-1.05, -.3, .82), pere=p); ec = S.eclair((1.6, 14, 11), (2.6, 14, .5), 3, 90, .07); fl = S.zone((3, 9, 8), (0, 0, 1), 0, "#cfe0ff", 4); so = S.a
     def f(t, u):
@@ -92,8 +25,6 @@ def p1(S): # il coule, son nombre brille sous lui
         k = rebond(seg(t, K["nombre"] - .05, K["nombre"] + .5)); R.scale = (max(.001, .88 * k),) * 3; R.location = (.05, .1, z - .72); R.rotation_euler = (0, 0, .12 * si(t * 2)); lu.data.energy = 110 * k; lu.location = (0, -.6, z - .45); w = io(seg(t, K["nombre"] - .25, K["nombre"] + .35)); S.cam(mix((.6, -3.5, z + .9), (.1, -5.7, z - .6), w), mix((.34, 0, z + 1.0), (.1, 0, z - .4), w), .05 * si(t), 50, net=(0, -.2, z + 1.1), f=2.4)
     return f
 
-def temple(S, couchant=True):
-    S.ciel("#ffa552", "#35508c", "#3a2c28", 1., nuages=.85, ncol="#ffd9ac", nombre="#a0627a", soleil=(.25, .95, .2), seuil=.46); S.brume("#ffb46a", .016, .12, .75); S.soleil((-.3, -.95, -.26), 5.5, "#ffb45e", 1.2); S.zone((-3, -5, 4), (0, 0, 1.2), 260, "#9fb8ff", 4); S.zone((2.5, -4, 2.5), (0, 0, 1.2), 90, "#ffd9b0", 2); dallage(S, 24, 30, .25, 4)
 def p2(S): # travelling dans le temple, puis Hippase au milieu des disciples
     K = S.K; temple(S); [colonne(S, s * 1.75, y) for s in (-1, 1) for y in (-1.5, 1.2, 3.9, 6.6, 9.3)]; [S.boite((.9, 14, .5), S.marbre("#e2d4c0"), .03, (s * 1.75, 4, 4.2)) for s in (-1, 1)]; T = [torche(S, s * 1.05, 2.6, force=30) for s in (-1, 1)]; P = pyth(S); marches(S, 3, 3.2, 5.2); D = [Perso(S, robe=r, cheveux=h, drape=d, iris=i, barbe=b, coiffe=q) for r, h, d, i, b, q in (("#e8dcc4", "#6a4424", "#4a7a58", "#4a7a3a", True, "boucles"), ("#efe6d2", "#3a2416", "#7a4a8a", "#6b3d1e", False, "long"))]; A = hippase(S); ra = S.rayons((1.5, 9, 5), (-1, 0, 0), 6, .7, "#ffd08a", 1.1, 1.8, .22); po = S.poussiere(130, ((-2, 2), (-3, 4), (0, 3.2)), .006, "#ffdca0", 4)
     def f(t, u):
@@ -114,7 +45,6 @@ def p3(S): # Pythagore et les nombres d'or
         else: w = sort((t - K["rien"]) / .5); S.cam(mix((.25, -4.0, 2.0), (.0, -1.9, 1.95), w), mix((0, .6, 2.2), (0, .7, 1.95), w), .05 * w, 50, net=(0, .25, 2.1), f=1.8); S.secoue(.12 * max(0, 1 - (t - K["rien"]) * 3))
     return f
 
-def nuit(S, brume=.03): S.ciel("#2c3a6a", "#070a20", "#0a0a14", .5, etoiles=1.2, nuages=.5, ncol="#4a5a8c", nombre="#10142a", seuil=.52); S.brume("#1c2448", brume, .3, .5); S.soleil((.5, .5, -.8), .5, "#8fa8ff", 2); S.zone((-3, 4, 4), (0, 0, .8), 240, "#6f8cff", 3)
 COTE = 1.15
 def p4(S): # il trace un carré dans le sable
     K = S.K; nuit(S); h = lambda x, y: .035 * noise.noise(V(x * 2.2, y * 2.2, 0)) + .012 * si(x * 9 + y * 21 + 3 * noise.noise(V(x, y, 4))); S.sol(16, 16, S.mat("#c9a066", .95, relief=.5, grain=70, varie=.25, velours=.2), (0, 2, 0), 150, h); [colonne(S, x, y, 4.2, .32) for x, y in ((-2, 3.2), (.0, 4.2), (2, 3.4))]; T = [torche(S, x, y, 0, 1.25, 60) for x, y in ((-1.35, .95), (1.3, 1.2))]; A = hippase(S); ro = [S.obj(S._capsule(V(0, 0, -.25), V(0, 0, .95), .025, S.bois("#8a5a33", "#3c2212", 2., axe=2))) for _ in (0,)][0]

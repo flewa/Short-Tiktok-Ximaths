@@ -38,5 +38,13 @@
  "cavale": {
   "titre": "Movement Proposition",
   "ambiance": "tension, pulsation continue"
+ },
+ "armees": {
+  "titre": "Five Armies",
+  "ambiance": "bataille, tambours et cuivres, épique"
+ },
+ "antique": {
+  "titre": "Virtutes Instrumenti",
+  "ambiance": "ancien, grave et solennel"
  }
 }

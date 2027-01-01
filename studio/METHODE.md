@@ -88,3 +88,9 @@ Mesuré : 613 images calculées, environ 32 min de 3D, 19 min pour passer à 60 
 ## Ranger un plan dans la réserve
 `ffmpeg -framerate 30 -start_number <première> -i films/<nom>/sortie/relief/im/%d.jpg -frames:v <nombre> -vf crop=776:1380,hqdn3d=2:2:3:3 -c:v libx264 -crf 23 -pix_fmt yuv420p studio/relief/reserve/<plan>.mp4`
 Les images calculées ne sont pas gardées d'une session à l'autre : ranger avant de finir. Pour une feuille sans numéro d'exercice : `COPIE="Ma copie"` (voir `films/abel/film.js`).
+
+## Décors antiques communs (`studio/relief/antique.py`)
+À reprendre pour toute histoire antique : `from antique import *`. Colonnes, torches, barque, tempête, temple, nuit ; et depuis Archimède : `archimede`, `soldat(chef=, bouclier=)` + `arme`, `glaive`, `scutum`, `galere` + `rame`, `rempart`, `engrenage`, `griffe`, `boule_cylindre`. Dans `films/archimede/scenes.py` : `maison` (pièce, porte sur la ville en feu), `cercle`/`trait`/`montre` (dessin lumineux qui se trace), `ville`, `jardin`, `tombeau`, `cypres`, `ronces` (qui poussent).
+- Faire valider le texte avant la voix : une voix refaite coûte environ 1 050 crédits ElevenLabs.
+- Après un nouveau calage, supprimer `sortie/relief/info.json` : sinon les images témoins gardent l'ancien minutage.
+- Texte : phrases complètes, et le nom plutôt que « lui » quand on change de personnage.
