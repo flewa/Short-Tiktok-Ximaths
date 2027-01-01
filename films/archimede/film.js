@@ -13,11 +13,11 @@ const plans = [
   { ton: "excited", dit: "@griffe *Une griffe géante|soulève les bateaux|romains,|@lache *puis les lâche !" }, // 4. la griffe
   { calme: true, dit: "@peur Les soldats croient|se battre|@dieux *contre des dieux." }, // 5. trois soldats terrifiés
   { ton: "serious", dit: "@entre Après des mois|de siège,|la ville tombe.|@ordre Le général romain|donne un ordre :|@vivant *ne tuez pas|*Archimède !" }, // 6. la porte tombe, Marcellus
-  { ton: "quiet", calme: true, dit: "@dessine Pendant ce temps,|Archimède réfléchit.|@sable Il dessine *un cercle|dans le sable." }, // 7. la maison calme
+  { pas: 3, ton: "quiet", calme: true, dit: "@dessine Pendant ce temps,|Archimède réfléchit.|@sable Il dessine *un cercle|dans le sable." }, // 7. la maison calme
   { ton: "tense", dit: "@epee Un soldat entre|@qui et lui demande|son nom." }, // 8. la silhouette dans la porte en feu
   { dit: "@repond Archimède répond :|@touche *ne touche pas|*à mon cercle !" }, // 9. il protège son dessin
   { ton: "dark, slow", calme: true, dit: "@ignore Le soldat ne sait pas|*qui il est.|@tue Il le tue." }, // 10. son visage, puis l'épée dans le cercle qui s'éteint
-  { ton: "quiet", calme: true, dit: "@tombe Archimède|avait demandé|qu'on mette|sur sa tombe|@boule *une boule|*dans un cylindre." }, // 11. la tombe
+  { pas: 3, ton: "quiet", calme: true, dit: "@tombe Archimède|avait demandé|qu'on mette|sur sa tombe|@boule *une boule|*dans un cylindre." }, // 11. la tombe
   { ton: "warm", dit: "@preuve C'était|sa grande découverte :|@deux la boule occupe|exactement *deux tiers|du cylindre." }, // 12. la boule fond dans le cylindre
   { ton: "serious", calme: true, dit: "@oubli Puis on oublie|où est sa tombe." }, // 13. les ronces poussent
   { ton: "storytelling", dit: "@ans 137 ans plus tard,|un Romain, Cicéron,|la cherche.|@grace Il voit *une boule|*et un cylindre :|c'est elle !" }, // 14. Cicéron écarte les ronces
