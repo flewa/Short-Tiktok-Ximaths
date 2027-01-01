@@ -94,3 +94,5 @@ Les images calculées ne sont pas gardées d'une session à l'autre : ranger ava
 - Faire valider le texte avant la voix : une voix refaite coûte environ 1 050 crédits ElevenLabs.
 - Après un nouveau calage, supprimer `sortie/relief/info.json` : sinon les images témoins gardent l'ancien minutage.
 - Texte : phrases complètes, et le nom plutôt que « lui » quand on change de personnage.
+- Une flamme juste derrière une tête fait des « oreilles » : `maison(S, flammes=False)` pour un gros plan. Une lampe `S.point` se reflète dans le verre : `visible_glossy = False`.
+- Mesuré pour Archimède (53,8 s, environ 660 images 3D) : 69 min de calcul, 3 min de montage.
