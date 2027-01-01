@@ -67,6 +67,12 @@ Modèle : `films/abel/`. C'est le style à prendre pour les histoires de mathém
 - **Essai avant le calcul final**, une image sur trois en petite taille : `IM=essai python studio/relief/relief.py films/<nom> 0,3,6… 22`, puis `IM=essai node studio/relief/montage.mjs films/<nom> 1.2,1.4 photo planche.jpg`.
 - `produire <nom>` enchaîne tout. Durée de calcul et façons de la réduire : `METHODE.md`. `plans=3,11` ne recalcule que ces plans, `garde=1` reprend un calcul interrompu. Blender (430 Mo) s'installe seul la première fois.
 
+## Style « relief » en rendu « cinéma » (`rendu: "cine"`)
+Modèle : `films/hippase/`. Tout est en volume (personnages compris), avec de vraies matières et une vraie lumière calculées par `relief/cine.py`, puis un passage en 60 images/s et des effets d'objectif par `relief/optique.py`. Mêmes règles de récit.
+- `scenes.py` : une fonction `pN(S)` par plan, qui renvoie `anime(t, u)`. Le moteur fournit ciels, brume, mer, pluie, éclairs, feu, rayons, lumière sous l'eau, marbre, bois, `Perso` (visage, barbe, capuche, casquette, lunettes, mains).
+- Dans `film.js` : `pas` par plan (1 image calculée sur 1, 2 ou 3, le reste est deviné), `coupes` (changements de caméra dans un plan : rien n'est deviné par-dessus), `optique: { lueur, seuil, trait, chaud, expo, sat }` par plan.
+- Témoins : `studio/relief/essai_cine.sh <film> planche.jpg "0:.2,.8 3:.5"`. Un seul plan à refaire : `produire <film> plans=3`.
+
 ## Musique
 Morceaux de Kevin MacLeod, liste dans `musiques/musiques.json`. Licence CC BY 4.0 : **le crédit est obligatoire dans la description**, il est déjà dans les deux textes de publication.
 
